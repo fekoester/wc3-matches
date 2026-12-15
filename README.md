@@ -12,7 +12,12 @@ rate limit, and their bulk replay export is admin-only (planned as paid, $0.02 p
 - mode, season, gateway, map, start/end time, duration, game server
 - per player: race (and the race rolled when picking Random), MMR before and after, MMR gain,
   MMR quantile, won/lost, league/division/rank at the time, location, average ping
-- heroes in the order they were picked, with their final levels
+- heroes in the order they were picked, with their final levels (**only from season 21 on**; in older
+  seasons the list endpoint leaves heroes empty)
+
+The per-match endpoint `GET /api/matches/{id}` has much more: heroes for every season plus per-player
+units produced/killed, largest army, heroes killed, items, XP, gold and lumber collected and upkeep lost.
+But it is one request per match (~0.9 s), so it only fits a sample, not all ~10M matches.
 
 ## How to get the data back
 
