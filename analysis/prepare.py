@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Build data/duel.duckdb: one row per player per 1v1 match, plus the fitted MMR -> win chance curve.
+
+Run build.py first. Then: .venv/bin/python analysis/prepare.py
+"""
+import os
+import sys
+import time
+
+import duckdb
+import numpy as np
+import pandas as pd
+from scipy.optimize import minimize_scalar
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import DATA, DB, MIN_DURATION, REGION, save_result  # noqa: E402
+
+
+def main():
+    t0 = time.time()
+    tmp = DB + ".tmp"
+    if os.path.exists(tmp):
+        os.remove(tmp)
+    c = duckdb.connect(tmp)
+    c.sql("SET threads TO 8")
+    c.sql("SET TimeZone = 'UTC'")
+    c.sql("SET memory_limit = '6GB'")
+    c.sql(f"create view m as select * from read_parquet('{DATA}/tables/matches/gm1_*.parquet')")
+    c.sql(f"create view p as select * from read_parquet('{DATA}/tables/players/gm1_*.parquet')")
+    reg = pd.DataFrame({"cc": list(REGION), "region": list(REGION.values())})
+    c.register("reg_df", reg)
+    c.sql("create table reg as select * from reg_df")
+    c.sql("""
+        create temp table pp as
+        select p.*, case when race = 'Random' then random_race else race end as played,
+               race = 'Random' as picked_random, coalesce(reg.region, 'Other') as region
+        from p left join reg on reg.cc = p.location
+    """)
+    # compact integer ids for players and matches (strings would need ~40 GB in pandas for the full data)
+    c.sql("create table players as select battle_tag as player, (row_number() over (order by battle_tag) - 1)::integer pid "
+          "from (select distinct battle_tag from pp)")
+    c.sql("create temp table mids as select match_id, (row_number() over (order by start_time, match_id) - 1)::integer mid from m")
+    c.sql(f"""
+        create table duel as
+        select mids.mid, pa.pid, pb.pid as opp_pid, m.match_id, m.season, m.start_time, m.end_time, m.duration_s, m.map_name, m.server,
+               a.team, a.battle_tag as player, a.played as race, a.picked_random, a.old_mmr as mmr,
+               a.current_mmr as mmr_after, a.mmr_gain, a.old_rank_deviation as rd, a.won, a.avg_ping as ping,
+               a.location, a.region, a.league_id, a.n_heroes, a.hero1, a.hero1_level, a.hero2, a.hero2_level,
+               a.hero3, a.hero3_level,
+               b.battle_tag as opp, b.played as opp_race, b.picked_random as opp_random, b.old_mmr as opp_mmr,
+               b.avg_ping as opp_ping, b.region as opp_region, b.hero1 as opp_hero1
+        from m
+        join pp a on a.match_id = m.match_id
+        join pp b on b.match_id = m.match_id and b.team <> a.team
+        join mids on mids.match_id = m.match_id
+        join players pa on pa.player = a.battle_tag
+        join players pb on pb.player = b.battle_tag
+        where m.n_players = 2 and m.n_teams = 2 and m.duration_s >= {MIN_DURATION}
+          and a.played in ('Human','Orc','NightElf','Undead') and b.played in ('Human','Orc','NightElf','Undead')
+        order by mids.mid
+    """)
+    n = c.sql("select count(*) from duel").fetchone()[0]
+    dropped = c.sql(f"select count(*) from m where n_players = 2 and duration_s < {MIN_DURATION}").fetchone()[0]
+    print(f"duel table: {n} rows ({n // 2} matches); {dropped} matches under {MIN_DURATION}s left out")
+
+    # Fit the expected win chance from the MMR gap: P(win) = 1 / (1 + exp(-k * (mmr - opp_mmr)))
+    b = c.sql("""select round(mmr - opp_mmr, -1) d, count(*) n, sum(won::int) w from duel
+                 where mmr is not null and opp_mmr is not null group by 1""").df()
+    d, nn, w = b.d.to_numpy(float), b.n.to_numpy(float), b.w.to_numpy(float)
+
+    def nll(k):
+        p = np.clip(1 / (1 + np.exp(-k * d)), 1e-9, 1 - 1e-9)
+        return -(w * np.log(p) + (nn - w) * np.log(1 - p)).sum()
+
+    k = minimize_scalar(nll, bounds=(1e-5, 0.05), method="bounded").x
+    c.sql(f"alter table duel add column exp double")
+    c.sql(f"update duel set exp = 1 / (1 + exp(-{k} * (mmr - opp_mmr))) where mmr is not null and opp_mmr is not null")
+    c.close()
+    os.replace(tmp, DB)
+    elo_scale = np.log(10) / k
+    save_result("params", {"k": k, "elo_equivalent_scale": elo_scale, "duel_rows": n, "matches": n // 2,
+                           "short_matches_dropped": dropped, "min_duration_s": MIN_DURATION})
+    print(f"k = {k:.6f} (100 MMR ahead -> {1 / (1 + np.exp(-100 * k)):.1%} expected win; "
+          f"like Elo with scale {elo_scale:.0f}); took {time.time() - t0:.0f}s")
+
+
+if __name__ == "__main__":
+    main()

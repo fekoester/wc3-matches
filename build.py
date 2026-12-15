@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Flatten the downloaded raw pages into two Parquet tables.
 
-    data/matches.parquet  one row per match (deduplicated by match id)
-    data/players.parquet  one row per player per match (heroes, MMR before/after, won, ...)
+    data/tables/matches/gm{mode}_s{season}.parquet  one row per match (deduplicated by match id)
+    data/tables/players/gm{mode}_s{season}.parquet  one row per player per match (heroes, MMR before/after, won, ...)
 
 Usage: python3 build.py [--modes 1,4]
 """
@@ -17,6 +17,17 @@ import pandas as pd
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(ROOT, "data")
 RACES = {0: "Random", 1: "Human", 2: "Orc", 4: "NightElf", 8: "Undead", 16: "Total"}
+
+STR, INT, FLT, BOOL = "string", "Int64", "float64", "boolean"
+MATCH_TYPES = {"match_id": STR, "game_mode": INT, "season": INT, "gateway": INT, "map": STR, "map_name": STR,
+               "map_id": INT, "duration_s": INT, "n_teams": INT, "n_players": INT, "winner_team": INT,
+               "server": STR, "server_provider": STR, "flo_match_id": INT}
+PLAYER_TYPES = {"match_id": STR, "team": INT, "slot": INT, "battle_tag": STR, "race": STR, "random_race": STR,
+                "old_mmr": FLT, "current_mmr": FLT, "mmr_gain": FLT, "old_mmr_quantile": FLT,
+                "old_rank_deviation": FLT, "won": BOOL, "location": STR, "country_code": STR, "at_team_id": STR,
+                "avg_ping": FLT, "rank": INT, "rank_points": FLT, "league_id": INT, "league_order": INT,
+                "division": INT, "n_heroes": INT, "hero1": STR, "hero1_level": INT, "hero2": STR,
+                "hero2_level": INT, "hero3": STR, "hero3_level": INT}
 
 
 def race(x):
@@ -69,25 +80,48 @@ def rows(paths):
             yield match, players
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--modes")
-    args = ap.parse_args()
-    modes = args.modes.split(",") if args.modes else ["*"]
-    paths = sorted(p for gm in modes for p in glob.glob(os.path.join(DATA, "raw", f"gm{gm}", "s*", "*.json.gz")))
+def build_slice(slice_dir):
+    """One mode/season folder of raw pages -> data/tables/{matches,players}/gm{m}_s{s}.parquet."""
+    gm, s = os.path.basename(os.path.dirname(slice_dir)), os.path.basename(slice_dir)
+    paths = sorted(glob.glob(os.path.join(slice_dir, "*.json.gz")))
+    name = f"{gm}_{s}.parquet"
+    out_m, out_p = (os.path.join(DATA, "tables", t, name) for t in ("matches", "players"))
+    stamp = os.path.join(DATA, "tables", "built", f"{gm}_{s}.txt")
+    if os.path.exists(stamp) and open(stamp).read() == str(len(paths)):
+        return name, None  # unchanged since last build
     matches, players = [], []
     for m, ps in rows(paths):
         matches.append(m)
         players.extend(ps)
     if not matches:
-        raise SystemExit("no downloaded pages found; run download.py fetch first")
-    dm, dp = pd.DataFrame(matches), pd.DataFrame(players)
+        return name, 0
+    dm = pd.DataFrame(matches).astype(MATCH_TYPES)
+    dp = pd.DataFrame(players).astype(PLAYER_TYPES)
     for c in ("start_time", "end_time"):
         dm[c] = pd.to_datetime(dm[c], utc=True, format="ISO8601")
-    dm.to_parquet(os.path.join(DATA, "matches.parquet"), index=False)
-    dp.to_parquet(os.path.join(DATA, "players.parquet"), index=False)
-    print(f"{len(paths)} pages -> {len(dm)} matches, {len(dp)} player rows")
-    print(dm.groupby(["game_mode", "season"]).size().to_string())
+    for d, out in ((dm, out_m), (dp, out_p)):
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        d.to_parquet(out + ".tmp", index=False)
+        os.replace(out + ".tmp", out)
+    os.makedirs(os.path.dirname(stamp), exist_ok=True)
+    open(stamp, "w").write(str(len(paths)))
+    return name, len(dm)
+
+
+def main():
+    from concurrent.futures import ProcessPoolExecutor
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--modes")
+    ap.add_argument("--jobs", type=int, default=6)
+    args = ap.parse_args()
+    modes = args.modes.split(",") if args.modes else ["*"]
+    slices = sorted(d for gm in modes for d in glob.glob(os.path.join(DATA, "raw", f"gm{gm}", "s*")))
+    if not slices:
+        raise SystemExit("no downloaded pages found; run download.py fetch first")
+    with ProcessPoolExecutor(args.jobs) as ex:
+        for name, n in ex.map(build_slice, slices):
+            print(name, "unchanged" if n is None else f"{n} matches", flush=True)
+    print("tables in data/tables/matches/*.parquet and data/tables/players/*.parquet")
 
 
 if __name__ == "__main__":

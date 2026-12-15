@@ -1,0 +1,60 @@
+{
+ "steps": {
+  "Ratings only": {
+   "accuracy": 0.5843272102072211,
+   "log_loss": 0.6659515322170093,
+   "rounds": 67
+  },
+  "+ races & map": {
+   "accuracy": 0.5850511265948783,
+   "log_loss": 0.6658375699228524,
+   "rounds": 102
+  },
+  "+ regions & ping": {
+   "accuracy": 0.5856483576146955,
+   "log_loss": 0.6653199786999042,
+   "rounds": 109
+  },
+  "+ player history": {
+   "accuracy": 0.5934485566917022,
+   "log_loss": 0.6599500658645205,
+   "rounds": 150
+  }
+ },
+ "mmr_rule": {
+  "accuracy": 0.5811962718306035,
+  "coin_flip": 0.5
+ },
+ "importance": {
+  "mmr_diff": 0.3969,
+  "elo_diff": 0.0468,
+  "elo": 0.0423,
+  "opp_mmr": 0.042,
+  "map_name": 0.0397,
+  "mmr": 0.0383,
+  "opp_elo": 0.0379,
+  "opp_form20": 0.0376,
+  "form20": 0.0351,
+  "race_games_before": 0.027,
+  "opp_race_games_before": 0.0248,
+  "ping_diff": 0.0231,
+  "opp_days_since_last": 0.0228,
+  "days_since_last": 0.022,
+  "games_before": 0.0219,
+  "opp_games_before": 0.0216,
+  "opp_streak": 0.0167,
+  "streak": 0.0167,
+  "ping": 0.0163,
+  "opp_ping": 0.0162,
+  "opp_region": 0.0154,
+  "region": 0.0126,
+  "hour": 0.0096,
+  "opp_session_game": 0.0047,
+  "race": 0.0041,
+  "opp_race": 0.0034,
+  "session_game": 0.0034,
+  "picked_random": 0.0005,
+  "opp_random": 0.0004
+ },
+ "test_matches": 55255
+}
