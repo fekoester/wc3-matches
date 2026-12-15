@@ -32,8 +32,10 @@ python3 build.py                      # -> data/matches.parquet, data/players.pa
 ```
 
 Raw pages land in `data/raw/gm{mode}/s{season}/off{offset}.json.gz` (100 matches each, as the API
-returned them). The API serves 100 matches per request in about 2 s; the downloader runs 2 requests
-in parallel with retries and backoff, so the full 1v1 history (~10M matches) takes about a day and a half.
+returned them). The API serves 100 matches per request in about 2.3 s, and requests run in parallel
+(`--workers`, default 2). At 8 workers each request slows only to ~2.7 s, so 8 is what we use
+(`fetch --modes 1 --workers 8`): ~3 pages/s, the full 1v1 history (~9.5M matches) in about 9 hours.
+It is a community server, so don't go much higher.
 
 API notes (from the open-source backend, `w3champions/website-backend`, `MatchesController.cs`):
 `GET https://website-backend.w3champions.com/api/matches?offset=&pageSize=(max 100)&gameMode=&season=`
