@@ -13,7 +13,7 @@ import pandas as pd
 from scipy.optimize import minimize_scalar
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import DATA, DB, MIN_DURATION, REGION, save_result  # noqa: E402
+from common import mem_limit_gb, DATA, DB, MIN_DURATION, REGION, save_result  # noqa: E402
 
 
 def main():
@@ -22,9 +22,9 @@ def main():
     if os.path.exists(tmp):
         os.remove(tmp)
     c = duckdb.connect(tmp)
-    c.sql("SET threads TO 8")
+    c.sql("SET threads TO 10")
     c.sql("SET TimeZone = 'UTC'")
-    c.sql("SET memory_limit = '6GB'")
+    c.sql(f"SET memory_limit = '{mem_limit_gb()}GB'")
     c.sql(f"create view m as select * from read_parquet('{DATA}/tables/matches/gm1_*.parquet')")
     c.sql(f"create view p as select * from read_parquet('{DATA}/tables/players/gm1_*.parquet')")
     reg = pd.DataFrame({"cc": list(REGION), "region": list(REGION.values())})

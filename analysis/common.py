@@ -50,11 +50,20 @@ REGIONS = ["Europe", "Russia / CIS", "China", "Korea", "North America", "Latin A
 REGION_UTC = {"Europe": 1, "Russia / CIS": 3, "China": 8, "Korea": 9}
 
 
+def mem_limit_gb(cap=10, floor=4):
+    """Half of the memory that is free right now (the machine is shared with training jobs), between floor and cap."""
+    try:
+        avail = next(int(l.split()[1]) for l in open("/proc/meminfo") if l.startswith("MemAvailable")) / 2 ** 20
+    except (OSError, StopIteration):
+        return floor
+    return int(max(floor, min(cap, avail / 2)))
+
+
 def connect(read_only=True):
     if not os.path.exists(DB):
         raise SystemExit("run analysis/prepare.py first")
     c = duckdb.connect(DB, read_only=read_only)
-    c.sql("SET threads TO 8")
+    c.sql("SET threads TO 4")
     c.sql("SET TimeZone = 'UTC'")
     c.sql("SET memory_limit = '6GB'")
     return c

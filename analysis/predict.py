@@ -86,8 +86,8 @@ def main():
     results, feats, model = {}, [], None
     for name, add in STEPS:
         feats = feats + add
-        params = dict(objective="binary", learning_rate=0.05, num_leaves=63, min_data_in_leaf=200,
-                      feature_fraction=0.9, bagging_fraction=0.8, bagging_freq=1, verbose=-1, num_threads=4)
+        params = dict(objective="binary", learning_rate=0.1, num_leaves=63, min_data_in_leaf=200, max_bin=63,
+                      feature_fraction=0.9, bagging_fraction=0.8, bagging_freq=1, verbose=-1, num_threads=6)
         dtr = lgb.Dataset(tr[feats].iloc[:va_cut], tr.y.iloc[:va_cut], categorical_feature=[f for f in feats if f in CATS])
         dva = lgb.Dataset(tr[feats].iloc[va_cut:], tr.y.iloc[va_cut:], reference=dtr)
         model = lgb.train(params, dtr, 2000, valid_sets=[dva], callbacks=[lgb.early_stopping(50, verbose=False)])

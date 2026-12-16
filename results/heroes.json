@@ -7,7 +7,7 @@
    },
    "Firelord": {
     "share": 0.017,
-    "winrate": 0.546
+    "winrate": 0.5459
    },
    "Blood Mage": {
     "share": 0.0237,
@@ -59,7 +59,7 @@
    },
    "Brewmaster": {
     "share": 0.0218,
-    "winrate": 0.5155
+    "winrate": 0.5154
    },
    "Beastmaster": {
     "share": 0.0241,
@@ -71,7 +71,7 @@
    },
    "Naga Sea Witch": {
     "share": 0.0262,
-    "winrate": 0.564
+    "winrate": 0.5639
    },
    "Firelord": {
     "share": 0.0273,

@@ -1,12 +1,45 @@
 #!/bin/bash
 # Rebuild the tables from the downloaded pages and redo every analysis and figure.
-# Usage: ./run_all.sh   (needs .venv: python3 -m venv .venv && .venv/bin/pip install duckdb pandas pyarrow matplotlib scikit-learn lightgbm scipy)
+# Usage: ./run_all.sh   (needs .venv: python3 -m venv .venv &&
+#        .venv/bin/pip install duckdb pandas pyarrow matplotlib scikit-learn lightgbm scipy numba)
+# Order: build -> prepare -> {race_balance, heroes, ratings, behaviour} in parallel -> predict
+# (predict needs the files written by ratings and behaviour).
 set -euo pipefail
 cd "$(dirname "$0")"
 PY=.venv/bin/python
-for step in "build.py --modes 1" analysis/prepare.py analysis/race_balance.py analysis/heroes.py \
-            analysis/ratings.py analysis/behaviour.py analysis/predict.py; do
-  echo "=== $(date +%T) $step"
-  /usr/bin/time -f "    %e s, peak %M KB" $PY $step 2>&1 | grep -v "^wrote" | grep -v "Warning" || { echo "FAILED: $step"; exit 1; }
+LOGS=$(mktemp -d)
+trap 'rm -rf "$LOGS"' EXIT
+T0=$(date +%s)
+
+run() {  # run one step, keep its output in a log, return its exit status
+  local name=$1; shift
+  /usr/bin/time -f "    %e s, peak %M KB" $PY "$@" > "$LOGS/$name" 2>&1
+}
+
+show() {  # print a step's log without the noise
+  echo "=== $1"
+  grep -v -e "^wrote" -e "Warning" -e "include_groups" "$LOGS/$1" || true
+}
+
+for step in "build:build.py --modes 1" "prepare:analysis/prepare.py"; do
+  name=${step%%:*}
+  if ! run "$name" ${step#*:}; then show "$name"; echo "FAILED: $name"; exit 1; fi
+  show "$name"
 done
-echo "=== $(date +%T) all done; figures in figures/, numbers in results/"
+
+pids=()
+names=(race_balance heroes ratings behaviour)
+for name in "${names[@]}"; do
+  run "$name" "analysis/$name.py" &
+  pids+=($!)
+done
+failed=0
+for i in "${!names[@]}"; do
+  if ! wait "${pids[$i]}"; then failed=1; echo "FAILED: ${names[$i]}"; fi
+  show "${names[$i]}"
+done
+[ $failed -eq 0 ] || exit 1
+
+if ! run predict analysis/predict.py; then show predict; echo "FAILED: predict"; exit 1; fi
+show predict
+echo "=== all done in $(( $(date +%s) - T0 )) s; figures in figures/, numbers in results/"

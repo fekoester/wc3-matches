@@ -12,6 +12,7 @@ import time
 
 import numpy as np
 import pandas as pd
+from numba import njit
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import DATA, connect, params, pct_axis, plt, save, save_result, style, titled  # noqa: E402
@@ -26,51 +27,57 @@ def load(c):
                     from duel where won order by mid""").df()
 
 
+@njit(cache=True)
 def run_elo(ia, ib, n_players, K):
-    r = [1500.0] * n_players
-    pa = np.empty(len(ia))
-    ra_pre = np.empty(len(ia))
-    rb_pre = np.empty(len(ia))
-    for i, (a, b) in enumerate(zip(ia, ib)):
+    """Elo, one game at a time (a = winner). Returns the winner's predicted chance and both pre-game ratings."""
+    r = np.full(n_players, 1500.0)
+    n = len(ia)
+    pa = np.empty(n)
+    ra_pre = np.empty(n)
+    rb_pre = np.empty(n)
+    for i in range(n):
+        a, b = ia[i], ib[i]
         ra, rb = r[a], r[b]
-        e = 1.0 / (1.0 + 10 ** ((rb - ra) / 400.0))
+        e = 1.0 / (1.0 + 10.0 ** ((rb - ra) / 400.0))
         pa[i] = e
-        ra_pre[i], rb_pre[i] = ra, rb
+        ra_pre[i] = ra
+        rb_pre[i] = rb
         d = K * (1.0 - e)  # a won
         r[a] = ra + d
         r[b] = rb - d
     return pa, ra_pre, rb_pre
 
 
+@njit(cache=True)
 def run_glicko(ia, ib, days, n_players, c_per_day):
-    """Glicko-1, one game at a time. Returns the winner's predicted win chance before each game."""
-    q = math.log(10) / 400
-    r = [1500.0] * n_players
-    rd = [350.0] * n_players
-    last = [None] * n_players
-    pa = np.empty(len(ia))
-
-    def g(x):
-        return 1 / math.sqrt(1 + 3 * q * q * x * x / math.pi ** 2)
-
-    for i, (a, b, t) in enumerate(zip(ia, ib, days)):
+    """Glicko-1, one game at a time (a = winner). Returns the winner's predicted win chance before each game."""
+    q = math.log(10.0) / 400.0
+    r = np.full(n_players, 1500.0)
+    rd = np.full(n_players, 350.0)
+    last = np.full(n_players, -1.0)
+    n = len(ia)
+    pa = np.empty(n)
+    for i in range(n):
+        a, b, t = ia[i], ib[i], days[i]
         for p in (a, b):  # rating deviation grows while a player is away
-            if last[p] is not None:
+            if last[p] >= 0:
                 rd[p] = min(350.0, math.sqrt(rd[p] ** 2 + c_per_day ** 2 * (t - last[p])))
             last[p] = t
         ra, rb, da, db = r[a], r[b], rd[a], rd[b]
-        pa[i] = 1 / (1 + 10 ** (-g(math.sqrt(da * da + db * db)) * (ra - rb) / 400))
-        for p, o, s in ((a, b, 1.0), (b, a, 0.0)):
-            gp = g(rd[o])
-            e = 1 / (1 + 10 ** (-gp * (r[p] - r[o]) / 400))
-            d2 = 1 / (q * q * gp * gp * e * (1 - e))
-            denom = 1 / rd[p] ** 2 + 1 / d2
-            if p == a:
-                new_a = (r[p] + q / denom * gp * (s - e), math.sqrt(1 / denom))
-            else:
-                new_b = (r[p] + q / denom * gp * (s - e), math.sqrt(1 / denom))
-        r[a], rd[a] = new_a
-        r[b], rd[b] = new_b
+        gab = 1.0 / math.sqrt(1.0 + 3.0 * q * q * (da * da + db * db) / math.pi ** 2)
+        pa[i] = 1.0 / (1.0 + 10.0 ** (-gab * (ra - rb) / 400.0))
+        new_r = np.empty(2)
+        new_d = np.empty(2)
+        for k in range(2):
+            p, o, s = (a, b, 1.0) if k == 0 else (b, a, 0.0)
+            gp = 1.0 / math.sqrt(1.0 + 3.0 * q * q * rd[o] * rd[o] / math.pi ** 2)
+            e = 1.0 / (1.0 + 10.0 ** (-gp * (r[p] - r[o]) / 400.0))
+            d2 = 1.0 / (q * q * gp * gp * e * (1.0 - e))
+            denom = 1.0 / rd[p] ** 2 + 1.0 / d2
+            new_r[k] = r[p] + q / denom * gp * (s - e)
+            new_d[k] = math.sqrt(1.0 / denom)
+        r[a], rd[a] = new_r[0], new_d[0]
+        r[b], rd[b] = new_r[1], new_d[1]
     return pa
 
 
@@ -86,7 +93,7 @@ def main():
     c = connect()
     t0 = time.time()
     df = load(c)
-    ia, ib = df.a.to_numpy(), df.b.to_numpy()
+    ia, ib = df.a.to_numpy(np.int64), df.b.to_numpy(np.int64)
     uniq = range(int(max(ia.max(), ib.max())) + 1)
     days = ((df.start_time - df.start_time.min()).dt.total_seconds() / 86400).to_numpy()
     ev = (df.start_time >= pd.Timestamp(EVAL_FROM, tz="UTC")).to_numpy() & df.ea.notna().to_numpy()
@@ -96,14 +103,14 @@ def main():
     results = {"W3Champions MMR": metrics(df.ea.to_numpy()[ev])}
     best = None
     for K in (16, 24, 32, 48):
-        pa, ra, rb = run_elo(ia.tolist(), ib.tolist(), len(uniq), K)
+        pa, ra, rb = run_elo(ia, ib, len(uniq), float(K))
         results[f"Elo K={K}"] = metrics(pa[ev])
         if best is None or results[f"Elo K={K}"]["log_loss"] < results[best[0]]["log_loss"]:
             best = (f"Elo K={K}", pa, ra, rb)
         print(f"Elo K={K}: {results[f'Elo K={K}']}  ({time.time() - t0:.0f}s)")
     best_any = (best[0], best[1])
     for cpd in (5.0, 15.0):
-        pg = run_glicko(ia.tolist(), ib.tolist(), days.tolist(), len(uniq), cpd)
+        pg = run_glicko(ia, ib, days.astype(np.float64), len(uniq), cpd)
         results[f"Glicko c={cpd:g}"] = metrics(pg[ev])
         if results[f"Glicko c={cpd:g}"]["log_loss"] < results[best_any[0]]["log_loss"]:
             best_any = (f"Glicko c={cpd:g}", pg)

@@ -1,8 +1,8 @@
 {
- "k": 0.005701326828572988,
- "elo_equivalent_scale": 403.8682857917077,
- "duel_rows": 11492656,
- "matches": 5746328,
- "short_matches_dropped": 435837,
+ "k": 0.005754642323403793,
+ "elo_equivalent_scale": 400.1265349941155,
+ "duel_rows": 12177690,
+ "matches": 6088845,
+ "short_matches_dropped": 448906,
  "min_duration_s": 120
 }
