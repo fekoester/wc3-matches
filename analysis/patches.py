@@ -106,52 +106,91 @@ def patch_lines(ax, patches, label=False):
                     fontweight="bold" if p.kind == "major" else "normal")
 
 
+SMOOTH = 4  # weeks in the moving average
+
+
+def segment_ids(index, patches, seasons):
+    """Number each week by the period (between balance patches and season starts) it lies in, so smoothing never
+    mixes two patches or two seasons."""
+    big = np.sort(np.concatenate([patches[patches.kind.isin(["balance", "major"])].date.to_numpy(),
+                                  seasons.to_numpy()]))
+    mid = index.tz_localize("UTC") + pd.Timedelta(days=3.5) if index.tz is None else index + pd.Timedelta(days=3.5)
+    return np.searchsorted(big, mid.to_numpy())
+
+
+def smooth_sum(df, seg):
+    """Centred moving sum over SMOOTH weeks, restarted at every patch."""
+    return df.groupby(seg, group_keys=False).apply(
+        lambda g: g.rolling(SMOOTH, center=True, min_periods=1).sum())
+
+
+def season_bands(axes, s, end):
+    edges = list(s.t) + [end]
+    for i, r in s.iterrows():
+        for a in axes:
+            if i % 2 == 0:
+                a.axvspan(edges[i], edges[i + 1], color="#f1f1f1", zorder=0, lw=0)
+        mid = edges[i] + (edges[i + 1] - edges[i]) / 2
+        for a in (axes[0], axes[2]):
+            a.text(mid, 0.015, f"S{r.season}", transform=a.get_xaxis_transform(), ha="center", va="bottom",
+                   fontsize=8.5, color="#888888", bbox=dict(fc="white", ec="none", pad=1, alpha=0.85))
+
+
 def timeline(c, days, races, picks, length, patches):
     week = lambda df: df.resample("W-MON", label="left", closed="left").sum()  # noqa: E731
     fig, axes = plt.subplots(3, 1, figsize=(16, 12.5), sharex=True, gridspec_kw={"height_ratios": [1.5, 1.1, 0.8]})
+    s = c.sql("select season, min(start_time) t from duel group by 1 order by 1").df()
+    season_bands(axes, s, pd.Timestamp(days[-1]).tz_localize("UTC"))
+    starts = pd.to_datetime(s.t.iloc[1:], utc=True)
     ax = axes[0]
     for r in RACES:
         w = week(races[r])
         w = w[w.n >= 2000]
-        rate = 0.5 + w.s / w.n
-        ax.plot(w.index.tz_localize("UTC"), rate, color=RACE_COLOR[r], lw=1.7, label=RACE_LABEL[r])
+        sm = smooth_sum(w, segment_ids(w.index, patches, starts))
+        x = w.index.tz_localize("UTC")
+        ax.plot(x, 0.5 + w.s / w.n, color=RACE_COLOR[r], lw=0.8, alpha=0.25)
+        ax.plot(x, 0.5 + sm.s / sm.n, color=RACE_COLOR[r], lw=2.3, label=RACE_LABEL[r])
     fifty(ax)
-    ax.set_ylim(0.455, 0.545)
+    ax.set_ylim(0.46, 0.54)
     pct_axis(ax)
-    ax.set_ylabel("weekly win rate vs other races\n(rating-corrected)")
-    ax.legend(loc="lower left", ncol=4)
+    ax.set_ylabel("win rate vs other races\n(rating-corrected)")
+    ax.legend(loc="upper left", ncol=4)
     patch_lines(ax, patches, label=True)
     ax = axes[1]
-    tot = sum(week(v).n for v in picks.values())
+    wk = {r: week(picks[r]).n for r in RACES + ["Random"]}
+    tot = sum(wk.values())
+    seg = segment_ids(tot.index, patches, starts)
+    tot_s = smooth_sum(tot.to_frame("n"), seg).n
     for r in RACES + ["Random"]:
-        w = week(picks[r]).n / tot
-        ax.plot(w.index.tz_localize("UTC"), w, color=RACE_COLOR[r], lw=1.7, label=RACE_LABEL[r])
+        x = tot.index.tz_localize("UTC")
+        ax.plot(x, wk[r] / tot, color=RACE_COLOR[r], lw=0.8, alpha=0.25)
+        ax.plot(x, smooth_sum(wk[r].to_frame("n"), seg).n / tot_s, color=RACE_COLOR[r], lw=2.3,
+                label=RACE_LABEL[r])
     pct_axis(ax)
     ax.set_ylabel("share of players picking it")
     ax.set_ylim(top=ax.get_ylim()[1] + 0.03)
     ax.legend(loc="upper left", ncol=5)
     patch_lines(ax, patches)
     ax = axes[2]
-    lg = length[length.n >= 2000]
-    ax.plot(lg.w, lg.m, color="#333333", lw=1.7)
+    lg = length[length.n >= 2000].set_index("w")
+    seg = segment_ids(lg.index, patches, starts)
+    sm = lg.m.groupby(seg, group_keys=False).apply(lambda g: g.rolling(SMOOTH, center=True, min_periods=1).mean())
+    ax.plot(lg.index, lg.m, color="#333333", lw=0.8, alpha=0.3)
+    ax.plot(lg.index, sm, color="#333333", lw=2.3)
     ax.set_ylabel("median game length\n(minutes)")
     patch_lines(ax, patches)
-    s = c.sql("select season, min(start_time) t from duel group by 1 order by 1").df()
-    for a in axes:
-        for _, r in s.iloc[1:].iterrows():
-            a.axvline(r.t, color="#bbbbbb", lw=0.9, ls=(0, (5, 4)), zorder=0)
-    for _, r in s.iterrows():
-        axes[2].text(r.t, 0.02, f" S{r.season}", transform=axes[2].get_xaxis_transform(), fontsize=8, color="#888888")
     from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
     axes[2].legend(handles=[Line2D([], [], color="#e0a000", lw=1.4, label="balance patch"),
                             Line2D([], [], color="#b8336a", lw=2.2, label="major update"),
                             Line2D([], [], color="#999999", lw=1.2, ls=":", label="other patch"),
-                            Line2D([], [], color="#bbbbbb", lw=0.9, ls=(0, (5, 4)), label="new ladder season (S)")],
+                            Patch(color="#e4e4e4", label="ladder seasons S11, S12, ... (shaded every other)")],
                    loc="upper left", ncol=4, fontsize=9)
-    titled(fig, "The game over time, with every Warcraft III patch marked",
-           "Each point is one week of ranked 1v1 games. Top: how often each race beats the other races, corrected "
-           "for the rating gap. Middle: how many players pick each race. Bottom: typical game length. Vertical lines "
-           "are patches (yellow: balance changes, red: big updates) and the start of each ladder season.")
+    titled(fig, "The game over time, with every Warcraft III patch and ladder season marked",
+           f"Thick lines: {SMOOTH}-week moving average, restarted at every patch and season start so jumps stay sharp; thin lines: "
+           "single weeks. Top: how often each race beats the other races, corrected for the rating gap (one week "
+           "alone is only accurate to about ±1 point). Middle: how many players pick each race. Bottom: typical "
+           "game length. Vertical lines: patches (yellow: balance changes, red: big updates). Grey bands: seasons.")
     save(fig, "21_patch_timeline")
 
 
