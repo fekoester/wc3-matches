@@ -1,6 +1,7 @@
 # Warcraft III ladder statistics
 
-What do 9.5 million ranked 1v1 games tell us about Warcraft III: Reforged: race balance over six years,
+What do 8.7 million ranked 1v1 games (May 2020 to December 2026) tell us about Warcraft III: Reforged: race
+balance over six years,
 the effect of every patch, maps, heroes, rating systems, tilt, smurfs, ping, and whether a model can
 predict the winner.
 
@@ -12,8 +13,8 @@ the W3Champions team for running the ladder and keeping the match history open.
 
 ## Figures
 
-Every figure has a plain-language title and a "how to read this" line. Findings and caveats are in
-[RESULTS.md](RESULTS.md).
+Every figure has a plain-language title and a "how to read this" line. **Findings and caveats in plain
+language: [RESULTS.md](RESULTS.md).**
 
 | | Figure | Question |
 |---|---|---|
@@ -77,7 +78,8 @@ The download is slow on purpose. The API serves 100 matches per request in about
 disk. **W3Champions is run by volunteers, so please don't hammer their server.** Download only what you
 need, and consider asking the W3Champions team before large downloads.
 
-`run_all.sh` takes about 5 minutes on 8 CPU cores and about 10 GB of free memory. The steps:
+`run_all.sh` takes about 25 minutes on 8 CPU cores and needs about 16 GB of free memory (most of it for the
+prediction step). The steps:
 
 | Step | What it does |
 |---|---|
