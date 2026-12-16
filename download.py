@@ -9,7 +9,8 @@ Usage:
     python3 download.py survey                 # count matches per mode and season -> data/manifest.json
     python3 download.py fetch [--modes 1,4] [--seasons 25,24] [--workers 2] [--limit-pages N]
 
-Stdlib only. Be polite: default 2 parallel requests, retries with backoff.
+Stdlib only. Be polite: default 2 parallel requests, at most 8, retries with backoff.
+This is a community-run server. Download only what you need, and consider asking the W3Champions team first.
 """
 import argparse
 import gzip
@@ -25,7 +26,8 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 API = "https://website-backend.w3champions.com/api"
-UA = "wc3-match-dataset/0.1 (research; python-urllib)"
+UA = "wc3-match-dataset/0.1 (research; +https://github.com/fekoester/wc3-matches)"
+MAX_WORKERS = 8  # community server: please do not go higher
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(ROOT, "data")
 RAW = os.path.join(DATA, "raw")
@@ -126,6 +128,7 @@ def fetch(args):
     todo = [j for j in jobs if not os.path.exists(page_path(*j))]
     if args.limit_pages:
         todo = todo[: args.limit_pages]
+    args.workers = max(1, min(args.workers, MAX_WORKERS))
     log(f"{len(jobs)} pages in total, {len(jobs) - len(todo)} already on disk, fetching {len(todo)} "
         f"with {args.workers} workers")
     t0, done, got = time.time(), 0, 0
