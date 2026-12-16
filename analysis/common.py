@@ -115,10 +115,27 @@ def save(fig, name, top=None):
     return path
 
 
-def pct_axis(ax, axis="y", decimals=0):
-    from matplotlib.ticker import FuncFormatter
-    fmt = FuncFormatter(lambda v, _: f"{v * 100:.{decimals}f}%")
-    (ax.yaxis if axis == "y" else ax.xaxis).set_major_formatter(fmt)
+class _PctFormatter:
+    """Percent tick labels with as few decimals as needed so that every tick label is exact (no '50%, 50%')."""
+
+    def __new__(cls, decimals=None):
+        from matplotlib.ticker import Formatter
+
+        class F(Formatter):
+            def set_locs(self, locs):
+                super().set_locs(locs)
+                self.d = decimals
+                if self.d is None:
+                    self.d = next((d for d in range(4) if all(abs(round(v * 100, d) - v * 100) < 1e-6 for v in locs)), 1)
+
+            def __call__(self, v, pos=None):
+                return f"{v * 100:.{getattr(self, 'd', 0) or 0}f}%"
+        return F()
+
+
+def pct_axis(ax, axis="y", decimals=None):
+    """Format an axis holding fractions as percent. decimals=None picks the fewest exact decimals."""
+    (ax.yaxis if axis == "y" else ax.xaxis).set_major_formatter(_PctFormatter(decimals))
 
 
 def fifty(ax, axis="y"):

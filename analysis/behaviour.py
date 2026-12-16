@@ -94,7 +94,7 @@ def streaks(df):
     ax.set_xticks(a.index, [f"{'+' if s > 0 else ''}{s}{'+' if abs(s) == 6 else ''}" for s in a.index])
     ax.set_xlabel("streak going into the game (-3 = lost the last 3, +3 = won the last 3)")
     ax.set_ylabel("win rate in the next game (rating-corrected)")
-    pct_axis(ax, decimals=1)
+    pct_axis(ax)
     ax.set_title("Do streaks continue?", fontsize=13)
     ax = axes[1]
     ax.bar(keep.index, keep, color=["#b42318" if s < 0 else "#1a7f37" for s in keep.index], alpha=0.85)
@@ -129,7 +129,7 @@ def time_and_sessions(df):
     ax.set_xticks(range(0, 24, 3), [f"{h}:00" for h in range(0, 24, 3)])
     ax.set_xlabel("local time when the game started (approximate)")
     ax.set_ylabel("win rate (rating-corrected)")
-    pct_axis(ax, decimals=1)
+    pct_axis(ax)
     ax.legend()
     ax.set_title("Time of day", fontsize=13)
     ax = axes[1]
@@ -143,7 +143,7 @@ def time_and_sessions(df):
     fifty(ax)
     ax.set_xticks(a.index, [f"{i}" if i < 12 else "12+" for i in a.index])
     ax.set_xlabel("game number within a session (break of 30+ minutes = new session)")
-    pct_axis(ax, decimals=1)
+    pct_axis(ax)
     ax.set_title("Long sessions", fontsize=13)
     OUT["time_of_day"] = out
     OUT["session"] = a.adj.round(4).to_dict()
@@ -167,13 +167,15 @@ def ping(df):
     ax.bar(x, a.adj - 0.5, bottom=0.5, color=cols)
     ax.errorbar(x, a.adj, yerr=ci(a.n), fmt="none", color="#333333", lw=1)
     for xi, (v, n) in enumerate(zip(a.adj, a.n)):
-        ax.text(xi, 0.5 + (v - 0.5) + (0.003 if v > 0.5 else -0.003), f"{v:.1%}", ha="center",
+        ax.annotate(f"{v:.1%}", (xi, v), xytext=(0, 14 if v > 0.5 else -14), textcoords="offset points",
+                    ha="center",
                 va="bottom" if v > 0.5 else "top", fontsize=9.5)
     fifty(ax)
     ax.set_xticks(x, labels)
+    ax.margins(y=0.12)
     ax.set_xlabel("your ping minus your opponent's ping (milliseconds; negative = your connection is better)")
     ax.set_ylabel("win rate (rating-corrected)")
-    pct_axis(ax, decimals=0)
+    pct_axis(ax)
     OUT["ping"] = dict(zip(labels, a.adj.round(4)))
     titled(fig, "Does a bad connection cost games?",
            "Rating-corrected win rate by how much worse (right) or better (left) a player's average ping was than "
@@ -214,7 +216,8 @@ def race_switching(df):
         ax.bar(x + (k - 0.5) * 0.38, v.adj - 0.5, 0.38, bottom=0.5, color=[RACE_COLOR[r] for r in RACES],
                alpha=al, edgecolor="#333333", lw=0.6)
         for xi, val in zip(x + (k - 0.5) * 0.38, v.adj):
-            ax.text(xi, val + (0.002 if val > 0.5 else -0.002), f"{val:.1%}", ha="center",
+            ax.annotate(f"{val:.1%}", (xi, val), xytext=(0, 4 if val > 0.5 else -4), textcoords="offset points",
+                        ha="center",
                     va="bottom" if val > 0.5 else "top", fontsize=9)
     ax.axhline(0.5, color="#333333", lw=1)
     ax.set_xticks(x, [RACE_LABEL[r] for r in RACES])
@@ -222,6 +225,7 @@ def race_switching(df):
     from matplotlib.patches import Patch
     ax.legend(handles=[Patch(color="#555555", label="played as main race"),
                        Patch(color="#555555", alpha=0.45, label="played as off-race")])
+    ax.margins(y=0.12)
     ax.set_title("Win rate on main race vs off-race", fontsize=12)
     tot_a = sub.groupby("on_main").apply(adj, include_groups=False)
     OUT["race_switching"] = {"players_50plus_games": int(len(main)), "loyal_95": float(loyal),
@@ -266,7 +270,7 @@ def smurfs(df):
     mm = mm[mm.n >= 100]
     ax.plot(mm.index, mm.share, color="#b42318", lw=2.2)
     ax.set_ylabel("share of new accounts winning 16+ of first 20")
-    pct_axis(ax, decimals=1)
+    pct_axis(ax)
     ax.tick_params(axis="x", rotation=30)
     ax.set_title("Over time", fontsize=12)
     OUT["smurfs"] = {"new_accounts_20_games": int(len(g)), "won_16_plus": int(sus.sum()),

@@ -101,9 +101,12 @@ def main():
         if best is None or results[f"Elo K={K}"]["log_loss"] < results[best[0]]["log_loss"]:
             best = (f"Elo K={K}", pa, ra, rb)
         print(f"Elo K={K}: {results[f'Elo K={K}']}  ({time.time() - t0:.0f}s)")
+    best_any = (best[0], best[1])
     for cpd in (5.0, 15.0):
         pg = run_glicko(ia.tolist(), ib.tolist(), days.tolist(), len(uniq), cpd)
         results[f"Glicko c={cpd:g}"] = metrics(pg[ev])
+        if results[f"Glicko c={cpd:g}"]["log_loss"] < results[best_any[0]]["log_loss"]:
+            best_any = (f"Glicko c={cpd:g}", pg)
         print(f"Glicko c={cpd}: {results[f'Glicko c={cpd:g}']}  ({time.time() - t0:.0f}s)")
     OUT["systems"] = results
     OUT["eval_matches"] = int(ev.sum())
@@ -148,7 +151,8 @@ def main():
     y = np.arange(len(names))
     ax.barh(y, acc, color=colors)
     for yi, (a, n) in enumerate(zip(acc, names)):
-        ax.text(a + 0.002, yi, f"{a:.1%}  (log-loss {results[n]['log_loss']:.4f})", va="center", fontsize=10)
+        ax.annotate(f"{a:.1%}  (log-loss {results[n]['log_loss']:.4f})", (a, yi), xytext=(5, 0), textcoords="offset points",
+                    va="center", fontsize=10)
     ax.set_yticks(y, names)
     ax.set_xlim(0.5, max(acc) + 0.06)
     pct_axis(ax, "x")
@@ -156,7 +160,9 @@ def main():
     ax.set_title("How often each rating system picks the winner", fontsize=13)
     ax.invert_yaxis()
     ax = axes[1]
-    for lab, p, col in (("W3Champions MMR", df.ea.to_numpy()[ev], "#d08c2b"), (name, pa[ev], "#4a6fa5")):
+    OUT["best_system"] = best_any[0]
+    for lab, p, col in (("W3Champions MMR", df.ea.to_numpy()[ev], "#d08c2b"),
+                        (f"{best_any[0]} (our best)", best_any[1][ev], "#4a6fa5")):
         # p is the winner's predicted chance; make a symmetric calibration curve from both sides
         pp = np.concatenate([p, 1 - p])
         yy = np.concatenate([np.ones_like(p), np.zeros_like(p)])
@@ -174,8 +180,8 @@ def main():
     ax.legend()
     ax.set_title("Are the predicted chances honest?", fontsize=13)
     titled(fig, "How good is the ladder rating?",
-           "Left: share of games won by the player the system rated higher (games from 2021 on). Our own Elo and "
-           "Glicko replay all games from scratch. Right: when a system says 70%, does that player win 70% of the time?")
+           f"Left: share of games won by the player the system rated higher ({ev.sum() / 1e6:.1f}M games). Our own Elo "
+           "and Glicko replay all games from scratch. Right: when a system says 70%, does that player win 70% of the time?")
     save(fig, "14_rating_systems")
     save_result("ratings", OUT)
     print(f"done in {time.time() - t0:.0f}s")

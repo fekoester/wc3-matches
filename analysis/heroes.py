@@ -99,7 +99,7 @@ def opener_vs_race(c):
 def meta_over_time(c):
     df = c.sql(f"""select season, race, hero1, count(*) n from duel where {WHERE} group by all""").df()
     df["share"] = df.n / df.groupby(["season", "race"]).n.transform("sum")
-    fig, axes = plt.subplots(1, 4, figsize=(17, 5.2), sharey=True)
+    fig, axes = plt.subplots(1, 4, figsize=(17, 6.4), sharey=True)
     seasons = sorted(df.season.unique())
     for ax, r in zip(axes, RACES):
         d = df[df.race == r]
@@ -110,7 +110,7 @@ def meta_over_time(c):
             ax.plot(seasons, s, "-o", lw=2.2, color=cmap(k), label=hn(h))
         ax.set_title(RACE_LABEL[r], color=RACE_COLOR[r])
         ax.set_xticks(seasons, [f"S{s}" for s in seasons])
-        ax.legend(fontsize=8.5, loc="upper right")
+        ax.legend(fontsize=9, loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=2, frameon=False)
         pct_axis(ax)
     axes[0].set_ylabel("share of games as first hero")
     titled(fig, "The opening-hero meta, season by season",

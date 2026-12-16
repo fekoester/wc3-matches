@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import DATA, connect, plt, save, save_result, style, titled  # noqa: E402
+from common import DATA, connect, pct_axis, plt, save, save_result, style, titled  # noqa: E402
 
 NICE = {
     "mmr_diff": "rating gap (MMR)", "mmr": "own rating", "opp_mmr": "opponent rating",
@@ -110,12 +110,14 @@ def main():
     y = np.arange(len(names))
     ax.barh(y, acc, color=cols)
     for yi, a in enumerate(acc):
-        ax.text(a + 0.002, yi, f"{a:.1%}", va="center", fontsize=11, fontweight="bold")
+        ax.annotate(f"{a:.1%}", (a, yi), xytext=(5, 0), textcoords="offset points", va="center", fontsize=11,
+                    fontweight="bold")
     ax.set_yticks(y, names)
     ax.invert_yaxis()
     ax.set_xlim(0.45, max(acc) + 0.05)
-    from matplotlib.ticker import FuncFormatter
-    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0%}"))
+    from matplotlib.ticker import FuncFormatter, MultipleLocator
+    ax.xaxis.set_major_locator(MultipleLocator(0.02))
+    pct_axis(ax, "x")
     ax.set_xlabel("games where the model picked the winner (newest 20% of games)")
     ax.set_title("Adding information step by step", fontsize=13)
     ax = axes[1]

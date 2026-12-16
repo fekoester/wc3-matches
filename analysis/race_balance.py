@@ -207,7 +207,7 @@ def maps(c):
     nv = nv.loc[pv.index]
     fig, ax = plt.subplots(figsize=(12, 0.42 * len(pv) + 3))
     vals = pv.to_numpy(float)
-    lim = 0.12
+    lim = 0.07
     im = ax.imshow(vals, cmap="RdBu", vmin=0.5 - lim, vmax=0.5 + lim, aspect="auto")
     for i in range(vals.shape[0]):
         for j in range(vals.shape[1]):
@@ -252,7 +252,7 @@ def skill(c):
     ax.set_xticks(x, [f"{b[2]}\n{share.get(i, 0) / share.sum():.0%} of games" for i, b in enumerate(br)], fontsize=9)
     ax.set_xlabel("average rating (MMR) of the two players")
     ax.set_title("Each race vs the others")
-    pct_axis(ax, decimals=1)
+    pct_axis(ax)
     lo, hi = ax.get_ylim()
     ax.set_ylim(min(lo, 0.48), max(hi, 0.52))
     ax.legend()
@@ -331,12 +331,14 @@ def random_players(c):
         bars = ax.bar(x + (k - 0.5) * w, d.adj - 0.5, w, bottom=0.5, color=[RACE_COLOR[r] for r in RACES],
                       alpha=alpha, label=lab, edgecolor="#333333", lw=0.6)
         for xi, v in zip(x + (k - 0.5) * w, d.adj):
-            ax.text(xi, v + (0.002 if v >= 0.5 else -0.002), f"{v:.1%}", ha="center",
+            ax.annotate(f"{v:.1%}", (xi, v), xytext=(0, 4 if v >= 0.5 else -4), textcoords="offset points",
+                        ha="center",
                     va="bottom" if v >= 0.5 else "top", fontsize=9)
     ax.axhline(0.5, color="#333333", lw=1)
     ax.set_xticks(x, [RACE_LABEL[r] for r in RACES])
-    pct_axis(ax, decimals=0)
+    pct_axis(ax)
     ax.set_ylabel("win rate (rating-corrected)")
+    ax.margins(y=0.15)
     from matplotlib.patches import Patch
     ax.legend(handles=[Patch(color="#555555", label="chose this race"),
                        Patch(color="#555555", alpha=0.45, label="got it via Random")], loc="upper right")
@@ -353,7 +355,9 @@ def regions(c):
                          count(distinct player) players
                   from duel group by all""").df()
     pv = df.pivot(index="region", columns="r", values="n").fillna(0)[RACES + ["Random"]]
+    known = 1 - pv.loc["Unknown"].sum() / pv.to_numpy().sum() if "Unknown" in pv.index else 1.0
     pv.loc["All players"] = pv.sum()
+    pv = pv.drop(index="Unknown", errors="ignore")
     order = [r for r in REGIONS if r in pv.index] + ["All players"]
     pv = pv.loc[order[::-1]]
     share = pv.div(pv.sum(1), axis=0)
@@ -362,20 +366,20 @@ def regions(c):
     for r in share.columns:
         ax.barh(share.index, share[r], left=left, color=RACE_COLOR[r], label=RACE_LABEL[r], edgecolor="white")
         for i, v in enumerate(share[r]):
-            if v > 0.06:
+            if v > 0.045:
                 ax.text(left[i] + v / 2, i, f"{v:.0%}", ha="center", va="center", color="white", fontsize=10,
                         fontweight="bold")
         left += share[r].to_numpy()
     games = pv.sum(1)
-    ax.set_yticks(range(len(share)), [f"{r}  ({human_int(games[r] / 2 if r == 'All players' else games[r])} games)"
-                                      for r in share.index])
+    ax.set_yticks(range(len(share)), [f"{r}  ({human_int(games[r])} player-games)" for r in share.index])
     ax.set_xlim(0, 1)
     pct_axis(ax, "x")
     ax.grid(False)
     ax.legend(ncol=5, loc="upper center", bbox_to_anchor=(0.5, -0.06))
     OUT["regions"] = share.round(3).to_dict("index")
     titled(fig, "Race preferences around the world",
-           "Share of games played with each race, by the player's country (all seasons).")
+           f"Share of games played with each race, by the player's country. The country is only recorded from "
+           f"season 22 on; older games use the player's later country (known for {known:.0%} of all player-games).")
     save(fig, "09_race_by_region")
 
 

@@ -31,10 +31,18 @@ def main():
     c.register("reg_df", reg)
     c.sql("create table reg as select * from reg_df")
     c.sql("""
+        create temp table ploc as
+        select battle_tag, mode(location) as loc from p where location is not null group by 1
+    """)
+    # the API only gives the country from season 22 on; older games get the player's (most common) later country
+    c.sql("""
         create temp table pp as
-        select p.*, case when race = 'Random' then random_race else race end as played,
-               race = 'Random' as picked_random, coalesce(reg.region, 'Other') as region
-        from p left join reg on reg.cc = p.location
+        select p.* exclude (location), coalesce(p.location, ploc.loc) as location,
+               case when race = 'Random' then random_race else race end as played,
+               race = 'Random' as picked_random,
+               case when coalesce(p.location, ploc.loc) is null then 'Unknown' else coalesce(reg.region, 'Other') end
+                   as region
+        from p left join ploc using (battle_tag) left join reg on reg.cc = coalesce(p.location, ploc.loc)
     """)
     # compact integer ids for players and matches (strings would need ~40 GB in pandas for the full data)
     c.sql("create table players as select battle_tag as player, (row_number() over (order by battle_tag) - 1)::integer pid "
