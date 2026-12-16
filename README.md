@@ -88,6 +88,7 @@ need, and consider asking the W3Champions team before large downloads.
 | `analysis/ratings.py` | figures 13–14 (Elo and Glicko, numba-compiled) |
 | `analysis/behaviour.py` | figures 15–19 |
 | `analysis/patches.py` | figures 21–22 |
+| `analysis/features.py` | pre-game features: Glicko per account, race and matchup; the learned rating model; map, matchup and head-to-head records |
 | `analysis/predict.py` | figure 20 (LightGBM) |
 
 ### API notes

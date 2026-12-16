@@ -1,8 +1,8 @@
 #!/bin/bash
 # Rebuild the tables from the downloaded pages and redo every analysis and figure.
 # Usage: ./run_all.sh   (needs .venv: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt)
-# Order: build -> prepare -> {race_balance, heroes, ratings, behaviour, patches} in parallel -> predict
-# (predict needs the files written by ratings and behaviour).
+# Order: build -> prepare -> {race_balance, heroes, ratings, behaviour, patches, features} in parallel -> predict
+# (predict needs the files written by ratings, behaviour and features).
 set -euo pipefail
 cd "$(dirname "$0")"
 PY=.venv/bin/python
@@ -27,7 +27,7 @@ for step in "build:build.py --modes 1" "prepare:analysis/prepare.py"; do
 done
 
 pids=()
-names=(race_balance heroes ratings behaviour patches)
+names=(race_balance heroes ratings behaviour patches features)
 for name in "${names[@]}"; do
   run "$name" "analysis/$name.py" &
   pids+=($!)

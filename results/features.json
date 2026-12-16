@@ -1,0 +1,389 @@
+{
+ "learned_best": {
+  "log_loss_tune": 0.6504058037249505,
+  "eta_player": 1.6,
+  "eta_race": 0.6,
+  "eta_matchup": 0.3,
+  "n0": 2.0
+ },
+ "grid": [
+  {
+   "eta_player": 1.0,
+   "eta_race": 0.0,
+   "eta_matchup": 0.0,
+   "n0": 0.5,
+   "log_loss": 0.66242
+  },
+  {
+   "eta_player": 1.0,
+   "eta_race": 0.0,
+   "eta_matchup": 0.0,
+   "n0": 2.0,
+   "log_loss": 0.66333
+  },
+  {
+   "eta_player": 1.0,
+   "eta_race": 0.0,
+   "eta_matchup": 0.3,
+   "n0": 0.5,
+   "log_loss": 0.6544
+  },
+  {
+   "eta_player": 1.0,
+   "eta_race": 0.0,
+   "eta_matchup": 0.3,
+   "n0": 2.0,
+   "log_loss": 0.65471
+  },
+  {
+   "eta_player": 1.0,
+   "eta_race": 0.0,
+   "eta_matchup": 0.6,
+   "n0": 0.5,
+   "log_loss": 0.65679
+  },
+  {
+   "eta_player": 1.0,
+   "eta_race": 0.0,
+   "eta_matchup": 0.6,
+   "n0": 2.0,
+   "log_loss": 0.65551
+  },
+  {
+   "eta_player": 1.0,
+   "eta_race": 0.3,
+   "eta_matchup": 0.0,
+   "n0": 0.5,
+   "log_loss": 0.65581
+  },
+  {
+   "eta_player": 1.0,
+   "eta_race": 0.3,
+   "eta_matchup": 0.0,
+   "n0": 2.0,
+   "log_loss": 0.65689
+  },
+  {
+   "eta_player": 1.0,
+   "eta_race": 0.3,
+   "eta_matchup": 0.3,
+   "n0": 0.5,
+   "log_loss": 0.65251
+  },
+  {
+   "eta_player": 1.0,
+   "eta_race": 0.3,
+   "eta_matchup": 0.3,
+   "n0": 2.0,
+   "log_loss": 0.6523
+  },
+  {
+   "eta_player": 1.0,
+   "eta_race": 0.3,
+   "eta_matchup": 0.6,
+   "n0": 0.5,
+   "log_loss": 0.65609
+  },
+  {
+   "eta_player": 1.0,
+   "eta_race": 0.3,
+   "eta_matchup": 0.6,
+   "n0": 2.0,
+   "log_loss": 0.65419
+  },
+  {
+   "eta_player": 1.0,
+   "eta_race": 0.6,
+   "eta_matchup": 0.0,
+   "n0": 0.5,
+   "log_loss": 0.65518
+  },
+  {
+   "eta_player": 1.0,
+   "eta_race": 0.6,
+   "eta_matchup": 0.0,
+   "n0": 2.0,
+   "log_loss": 0.65575
+  },
+  {
+   "eta_player": 1.0,
+   "eta_race": 0.6,
+   "eta_matchup": 0.3,
+   "n0": 0.5,
+   "log_loss": 0.6524
+  },
+  {
+   "eta_player": 1.0,
+   "eta_race": 0.6,
+   "eta_matchup": 0.3,
+   "n0": 2.0,
+   "log_loss": 0.65162
+  },
+  {
+   "eta_player": 1.0,
+   "eta_race": 0.6,
+   "eta_matchup": 0.6,
+   "n0": 0.5,
+   "log_loss": 0.65638
+  },
+  {
+   "eta_player": 1.0,
+   "eta_race": 0.6,
+   "eta_matchup": 0.6,
+   "n0": 2.0,
+   "log_loss": 0.65387
+  },
+  {
+   "eta_player": 1.6,
+   "eta_race": 0.0,
+   "eta_matchup": 0.0,
+   "n0": 0.5,
+   "log_loss": 0.66135
+  },
+  {
+   "eta_player": 1.6,
+   "eta_race": 0.0,
+   "eta_matchup": 0.0,
+   "n0": 2.0,
+   "log_loss": 0.66142
+  },
+  {
+   "eta_player": 1.6,
+   "eta_race": 0.0,
+   "eta_matchup": 0.3,
+   "n0": 0.5,
+   "log_loss": 0.65279
+  },
+  {
+   "eta_player": 1.6,
+   "eta_race": 0.0,
+   "eta_matchup": 0.3,
+   "n0": 2.0,
+   "log_loss": 0.65237
+  },
+  {
+   "eta_player": 1.6,
+   "eta_race": 0.0,
+   "eta_matchup": 0.6,
+   "n0": 0.5,
+   "log_loss": 0.6554
+  },
+  {
+   "eta_player": 1.6,
+   "eta_race": 0.0,
+   "eta_matchup": 0.6,
+   "n0": 2.0,
+   "log_loss": 0.65335
+  },
+  {
+   "eta_player": 1.6,
+   "eta_race": 0.3,
+   "eta_matchup": 0.0,
+   "n0": 0.5,
+   "log_loss": 0.65441
+  },
+  {
+   "eta_player": 1.6,
+   "eta_race": 0.3,
+   "eta_matchup": 0.0,
+   "n0": 2.0,
+   "log_loss": 0.65479
+  },
+  {
+   "eta_player": 1.6,
+   "eta_race": 0.3,
+   "eta_matchup": 0.3,
+   "n0": 0.5,
+   "log_loss": 0.65141
+  },
+  {
+   "eta_player": 1.6,
+   "eta_race": 0.3,
+   "eta_matchup": 0.3,
+   "n0": 2.0,
+   "log_loss": 0.65043
+  },
+  {
+   "eta_player": 1.6,
+   "eta_race": 0.3,
+   "eta_matchup": 0.6,
+   "n0": 0.5,
+   "log_loss": 0.65539
+  },
+  {
+   "eta_player": 1.6,
+   "eta_race": 0.3,
+   "eta_matchup": 0.6,
+   "n0": 2.0,
+   "log_loss": 0.65264
+  },
+  {
+   "eta_player": 1.6,
+   "eta_race": 0.6,
+   "eta_matchup": 0.0,
+   "n0": 0.5,
+   "log_loss": 0.65446
+  },
+  {
+   "eta_player": 1.6,
+   "eta_race": 0.6,
+   "eta_matchup": 0.0,
+   "n0": 2.0,
+   "log_loss": 0.65428
+  },
+  {
+   "eta_player": 1.6,
+   "eta_race": 0.6,
+   "eta_matchup": 0.3,
+   "n0": 0.5,
+   "log_loss": 0.65202
+  },
+  {
+   "eta_player": 1.6,
+   "eta_race": 0.6,
+   "eta_matchup": 0.3,
+   "n0": 2.0,
+   "log_loss": 0.65041
+  },
+  {
+   "eta_player": 1.6,
+   "eta_race": 0.6,
+   "eta_matchup": 0.6,
+   "n0": 0.5,
+   "log_loss": 0.6564
+  },
+  {
+   "eta_player": 1.6,
+   "eta_race": 0.6,
+   "eta_matchup": 0.6,
+   "n0": 2.0,
+   "log_loss": 0.65296
+  },
+  {
+   "eta_player": 2.5,
+   "eta_race": 0.0,
+   "eta_matchup": 0.0,
+   "n0": 0.5,
+   "log_loss": 0.66394
+  },
+  {
+   "eta_player": 2.5,
+   "eta_race": 0.0,
+   "eta_matchup": 0.0,
+   "n0": 2.0,
+   "log_loss": 0.6626
+  },
+  {
+   "eta_player": 2.5,
+   "eta_race": 0.0,
+   "eta_matchup": 0.3,
+   "n0": 0.5,
+   "log_loss": 0.65475
+  },
+  {
+   "eta_player": 2.5,
+   "eta_race": 0.0,
+   "eta_matchup": 0.3,
+   "n0": 2.0,
+   "log_loss": 0.65298
+  },
+  {
+   "eta_player": 2.5,
+   "eta_race": 0.0,
+   "eta_matchup": 0.6,
+   "n0": 0.5,
+   "log_loss": 0.65751
+  },
+  {
+   "eta_player": 2.5,
+   "eta_race": 0.0,
+   "eta_matchup": 0.6,
+   "n0": 2.0,
+   "log_loss": 0.65404
+  },
+  {
+   "eta_player": 2.5,
+   "eta_race": 0.3,
+   "eta_matchup": 0.0,
+   "n0": 0.5,
+   "log_loss": 0.65633
+  },
+  {
+   "eta_player": 2.5,
+   "eta_race": 0.3,
+   "eta_matchup": 0.0,
+   "n0": 2.0,
+   "log_loss": 0.65542
+  },
+  {
+   "eta_player": 2.5,
+   "eta_race": 0.3,
+   "eta_matchup": 0.3,
+   "n0": 0.5,
+   "log_loss": 0.65355
+  },
+  {
+   "eta_player": 2.5,
+   "eta_race": 0.3,
+   "eta_matchup": 0.3,
+   "n0": 2.0,
+   "log_loss": 0.65122
+  },
+  {
+   "eta_player": 2.5,
+   "eta_race": 0.3,
+   "eta_matchup": 0.6,
+   "n0": 0.5,
+   "log_loss": 0.65793
+  },
+  {
+   "eta_player": 2.5,
+   "eta_race": 0.3,
+   "eta_matchup": 0.6,
+   "n0": 2.0,
+   "log_loss": 0.65371
+  },
+  {
+   "eta_player": 2.5,
+   "eta_race": 0.6,
+   "eta_matchup": 0.0,
+   "n0": 0.5,
+   "log_loss": 0.65679
+  },
+  {
+   "eta_player": 2.5,
+   "eta_race": 0.6,
+   "eta_matchup": 0.0,
+   "n0": 2.0,
+   "log_loss": 0.65531
+  },
+  {
+   "eta_player": 2.5,
+   "eta_race": 0.6,
+   "eta_matchup": 0.3,
+   "n0": 0.5,
+   "log_loss": 0.65468
+  },
+  {
+   "eta_player": 2.5,
+   "eta_race": 0.6,
+   "eta_matchup": 0.3,
+   "n0": 2.0,
+   "log_loss": 0.65165
+  },
+  {
+   "eta_player": 2.5,
+   "eta_race": 0.6,
+   "eta_matchup": 0.6,
+   "n0": 0.5,
+   "log_loss": 0.65949
+  },
+  {
+   "eta_player": 2.5,
+   "eta_race": 0.6,
+   "eta_matchup": 0.6,
+   "n0": 2.0,
+   "log_loss": 0.65451
+  }
+ ]
+}
