@@ -135,6 +135,26 @@ All on the newest 20% of games (1.7 million), using only what is known before th
   experienced players on a fresh account. The share peaked in 2023–2024 (up to 6–7% of new accounts in
   some months).
 
+## 4v4
+
+655,000 random-team 4v4 games, seasons 1–25 ([fig 14](figures/14_4v4.png)). Win rates are per player,
+corrected for the gap in team-average MMR. Matchmaking keeps that gap small (median 3 MMR), so raw and
+corrected numbers are almost the same.
+
+- **Orc is clearly the strongest 4v4 race, and has been since season 4.** Orc players win 51.6%, Human
+  49.7%, Undead 49.6%, Night Elf 48.3%. Orc is above 51% in every season from 4 to 25, Night Elf below 49% in
+  almost every one. Same picture at every skill level.
+- **Each Orc on a team adds about 1.9 points** to its win chance compared with an average race; each Night
+  Elf costs about 1.5. A team with no Orc wins 45.9%, one Orc 50.8%, two Orcs 52.7%. More than two does not
+  help further (four Orcs: 46.9%, few games), so a mix with Orcs in it does best.
+- **Random players show it is the race, not the players.** In 4v4 a player has one MMR for all races, and a
+  Random player gets whatever race they roll. The same pool of players wins 53.2% when they roll Orc and
+  47.0% when they roll Night Elf.
+- **First hero** (season 21 on): Blademaster 52.6%, Tauren Chieftain 52.3%, Far Seer 51.4% lead; every
+  common Orc opener except Shadow Hunter is above 50%. At the bottom: Blood Mage 45.1%, Demon Hunter 47.2%,
+  Mountain King 47.5%. The data has the hero but not its spells, so it can't tell whether Blademaster's strength
+  is Mirror Image or Wind Walk.
+
 ## Caveats
 
 - **Rating-corrected numbers depend on the rating system.** W3Champions keeps a separate MMR per race and
