@@ -4,6 +4,7 @@
 Replays every 1v1 game in time order through our own Elo (several K values) and Glicko-1, each making a
 prediction before the game, and compares with the prediction from the W3C MMR gap.
 Also writes data/pre_ratings.parquet (our pre-game ratings per player per match) for predict.py.
+Numbers only: figure 11 (predict.py) shows the rating-gap curve and the comparison on one common test set.
 """
 import math
 import os
@@ -15,7 +16,7 @@ import pandas as pd
 from numba import njit
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import DATA, connect, params, pct_axis, plt, save, save_result, style, titled  # noqa: E402
+from common import DATA, connect, params, save_result  # noqa: E402
 
 EVAL_FROM = "2021-01-01"  # first months are warm-up for our systems
 OUT = {}
@@ -89,7 +90,6 @@ def metrics(p_winner):
 
 
 def main():
-    style()
     c = connect()
     t0 = time.time()
     df = load(c)
@@ -123,73 +123,15 @@ def main():
     pd.DataFrame({"mid": df.mid, "elo_winner": ra.astype("float32"), "elo_loser": rb.astype("float32")}).to_parquet(
         os.path.join(DATA, "pre_ratings.parquet"), index=False)
 
-    # ---- figure 13: what a rating gap means
+    # ---- what a rating gap means (drawn in figure 11 by predict.py)
     k = params()["k"]
     b = c.sql("""select round((mmr - opp_mmr) / 25) * 25 d, count(*) n, avg(won::int) w from duel
                  where exp is not null and abs(mmr - opp_mmr) <= 500 group by 1 having count(*) >= 200
                  order by 1""").df()
     gaps = c.sql("select approx_quantile(abs(mmr - opp_mmr), [0.5, 0.9]) q from duel where exp is not null").fetchone()[0]
-    fig, ax = plt.subplots(figsize=(11, 6))
-    ax.scatter(b.d, b.w, s=np.clip(b.n / b.n.max() * 300, 12, 300), color="#4a6fa5", alpha=0.7, label="actual games")
-    xs = np.linspace(-500, 500, 200)
-    ax.plot(xs, 1 / (1 + np.exp(-k * xs)), color="#d08c2b", lw=2.5, label="fitted curve")
-    for g_ in (100, 200, 300):
-        p_ = 1 / (1 + np.exp(-k * g_))
-        ax.annotate(f"{g_} ahead: {p_:.0%}", (g_, p_), xytext=(g_ + 20, p_ - 0.09), fontsize=10,
-                    arrowprops=dict(arrowstyle="-", color="#999999"))
-    ax.axhline(0.5, color="#333333", lw=1, ls="--", alpha=0.6)
-    ax.axvline(0, color="#333333", lw=1, ls="--", alpha=0.6)
-    ax.set_xlabel("rating difference before the game (MMR, your rating minus opponent's)")
-    ax.set_ylabel("how often you win")
-    pct_axis(ax)
-    ax.legend(loc="upper left")
-    OUT["mmr_curve"] = {"k": k, "p_100": 1 / (1 + math.exp(-100 * k)), "median_gap": gaps[0], "p90_gap": gaps[1]}
-    titled(fig, "What a rating gap is worth",
-           f"Each dot: all games with that MMR difference (bigger dot = more games). Half of all games have a gap "
-           f"under {gaps[0]:.0f} points, 90% under {gaps[1]:.0f}.")
-    save(fig, "13_rating_gap")
-
-    # ---- figure 14: rating systems compared + calibration
-    fig, axes = plt.subplots(1, 2, figsize=(15, 6), gridspec_kw={"width_ratios": [1.1, 1]})
-    ax = axes[0]
-    names = list(results)
-    acc = [results[n]["accuracy"] for n in names]
-    colors = ["#d08c2b" if n == "W3Champions MMR" else "#4a6fa5" for n in names]
-    y = np.arange(len(names))
-    ax.barh(y, acc, color=colors)
-    for yi, (a, n) in enumerate(zip(acc, names)):
-        ax.annotate(f"{a:.1%}  (log-loss {results[n]['log_loss']:.4f})", (a, yi), xytext=(5, 0), textcoords="offset points",
-                    va="center", fontsize=10)
-    ax.set_yticks(y, names)
-    ax.set_xlim(0.5, max(acc) + 0.06)
-    pct_axis(ax, "x")
-    ax.set_xlabel("games where the higher-rated player won")
-    ax.set_title("How often each rating system picks the winner", fontsize=13)
-    ax.invert_yaxis()
-    ax = axes[1]
+    OUT["mmr_curve"] = {"k": k, "p_100": 1 / (1 + math.exp(-100 * k)), "median_gap": gaps[0], "p90_gap": gaps[1],
+                        "bins": {"gap": b.d.tolist(), "games": b.n.astype(int).tolist(), "win": b.w.round(4).tolist()}}
     OUT["best_system"] = best_any[0]
-    for lab, p, col in (("W3Champions MMR", df.ea.to_numpy()[ev], "#d08c2b"),
-                        (f"{best_any[0]} (our best)", best_any[1][ev], "#4a6fa5")):
-        # p is the winner's predicted chance; make a symmetric calibration curve from both sides
-        pp = np.concatenate([p, 1 - p])
-        yy = np.concatenate([np.ones_like(p), np.zeros_like(p)])
-        bins = np.linspace(0, 1, 21)
-        idx = np.digitize(pp, bins) - 1
-        cal = pd.DataFrame({"b": idx, "p": pp, "y": yy}).groupby("b").agg(p=("p", "mean"), y=("y", "mean"),
-                                                                          n=("y", "size"))
-        cal = cal[cal.n >= 500]
-        ax.plot(cal.p, cal.y, "-o", color=col, lw=2, ms=5, label=lab)
-    ax.plot([0, 1], [0, 1], color="#333333", ls="--", lw=1, label="perfect")
-    ax.set_xlabel("predicted win chance")
-    ax.set_ylabel("actual win rate")
-    pct_axis(ax)
-    pct_axis(ax, "x")
-    ax.legend()
-    ax.set_title("Are the predicted chances honest?", fontsize=13)
-    titled(fig, "How good is the ladder rating?",
-           f"Left: share of games won by the player the system rated higher ({ev.sum() / 1e6:.1f}M games). Our own Elo "
-           "and Glicko replay all games from scratch. Right: when a system says 70%, does that player win 70% of the time?")
-    save(fig, "14_rating_systems")
     save_result("ratings", OUT)
     print(f"done in {time.time() - t0:.0f}s")
 

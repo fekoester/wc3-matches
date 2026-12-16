@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Did Blizzard's patches change the game? Two figures:
 
-21  timeline: weekly race win rates, race popularity and game length, with every patch marked
-22  before/after: change in each race's and matchup's win rate in the 4 weeks after each balance patch
+02  timeline: weekly race win rates, race popularity and game length, with every patch marked
+05  before/after: change in each race's and matchup's win rate in the 4 weeks after each balance patch
     versus the 4 weeks before, compared with how much the numbers drift on ordinary days without a patch
 
 Patch dates are in analysis/patches.csv (from the Warcraft Wiki patch table).
@@ -191,7 +191,7 @@ def timeline(c, days, races, picks, length, patches):
            "single weeks. Top: how often each race beats the other races, corrected for the rating gap (one week "
            "alone is only accurate to about ±1 point). Middle: how many players pick each race. Bottom: typical "
            "game length. Vertical lines: patches (yellow: balance changes, red: big updates). Grey bands: seasons.")
-    save(fig, "21_patch_timeline")
+    save(fig, "02_balance_timeline")
 
 
 def effects(rows, seasons, races_drift, mu_drift):
@@ -235,7 +235,7 @@ def effects(rows, seasons, races_drift, mu_drift):
            f"(the 'normal' value under each column) and clearly beyond chance. The rating system adapts, so the "
            f"first weeks after a patch show its effect best. †: a new ladder season (new map pool, reset ratings) also "
            f"started inside this window, so part of the change may come from that.")
-    save(fig, "22_patch_effects")
+    save(fig, "05_patch_effects")
 
 
 def changepoints_vs_patches(c, patches):

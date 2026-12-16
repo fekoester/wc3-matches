@@ -10,20 +10,20 @@ Numbers are rounded. "Clearly" means bigger than the statistical noise; small di
 ## Race balance
 
 - **Over six years the four races are almost perfectly balanced.** All-time rating-corrected win rates:
-  Human 49.95%, Orc 50.0%, Night Elf 49.9%, Undead 50.1% ([fig 02](figures/02_race_winrate_over_time.png)).
+  Human 49.95%, Orc 50.0%, Night Elf 49.9%, Undead 50.1% ([fig 02](figures/02_balance_timeline.png)).
   This is partly by design: the rating system pushes everyone towards 50%, so a race that is too strong
   gets higher ratings, and the correction shows only what the ratings have not yet caught up with.
-- **Matchups are within 48.9% and 51.1% all-time** ([fig 03](figures/03_matchup_matrix.png)). The most
+- **Matchups are within 48.9% and 51.1% all-time** ([fig 03](figures/03_who_beats_whom.png)). The most
   lopsided: Orc beats Undead 51.1%, Undead beats Night Elf 50.8%, Human beats Undead 50.6%.
 - **Matchups move in phases, not smoothly** ([fig 04](figures/04_matchups_over_time.png)). Examples:
   Orc vs Night Elf was 48.4% until January 2023, then 50.7%. Human vs Orc went from 49.4% to 51.6% in
   January 2023. Night Elf vs Undead sat at 48.4% for four years (2021–2025).
 - **Popularity:** Orc 27%, Human 24%, Night Elf 23%, Undead 17%, Random 9% in the last month
-  ([fig 01](figures/01_race_popularity.png)). Undead has been the least played race all along.
-- **Skill level barely matters for balance** ([fig 06](figures/06_balance_by_skill.png)). Human is slightly
+  ([fig 02](figures/02_balance_timeline.png)). Undead has been the least played race all along.
+- **Skill level barely matters for balance** ([fig 03](figures/03_who_beats_whom.png)). Human is slightly
   weaker under 1000 MMR (49.4%); Undead and Night Elf are slightly stronger above 2200 MMR. At the top,
   Night Elf vs Undead is 48.6% (only 3% of games are at that level).
-- **Game length matters a lot** ([fig 07](figures/07_game_length.png)). The biggest effects of the whole
+- **Game length matters a lot** ([fig 06](figures/06_game_length.png)). The biggest effects of the whole
   project:
   - Orc beats Night Elf 60% in games of 2–6 minutes, but only 44% at 14–18 minutes.
   - Human loses 60% of very short games against Orc, but wins 53% at 10–18 minutes.
@@ -36,7 +36,7 @@ Numbers are rounded. "Clearly" means bigger than the statistical noise; small di
 
 - **The patches show up.** The algorithm that looks for sudden shifts in each matchup knows nothing about
   patches. Still, 11 of the 15 shifts it found fall within 45 days of a patch, compared with 51% expected by
-  chance ([fig 21](figures/21_patch_timeline.png), [fig 22](figures/22_patch_effects.png)).
+  chance ([fig 02](figures/02_balance_timeline.png), [fig 05](figures/05_patch_effects.png)).
 - **The biggest single patch effect:** 2.0.2 (April 2025). Night Elf +2.1 points, Human −1.5 points, and
   Orc vs Night Elf −3.1 points in the 28 days after it.
 - Other clear ones:
@@ -52,7 +52,7 @@ Numbers are rounded. "Clearly" means bigger than the statistical noise; small di
 
 ## Maps
 
-- Most maps are within 48–52% for every matchup ([fig 05](figures/05_maps_matchups.png)).
+- Most maps are within 48–52% for every matchup ([fig 07](figures/07_maps.png)).
 - The extremes, all with fewer games:
   - Lost Temple LV favours Human against Orc and Night Elf (56%).
   - Eversong favours Undead against Night Elf (56%).
@@ -63,36 +63,32 @@ Numbers are rounded. "Clearly" means bigger than the statistical noise; small di
 
 ## Heroes (season 21 on)
 
-- **One hero dominates each race's opener** ([fig 10](figures/10_hero_openers.png)): Archmage 65% of Human
+- **One hero dominates each race's opener** ([fig 08](figures/08_heroes.png)): Archmage 65% of Human
   games, Demon Hunter 59%, Blademaster 52%, Death Knight 51%.
 - **Crypt Lord first is the standout:** 24% of Undead games, 54.2% wins overall, and 56% against Orc
-  ([fig 11](figures/11_hero_opener_vs_race.png)).
+  ([fig 08](figures/08_heroes.png)).
 - **Openers that lose:** Blood Mage (44%), Shadow Hunter (46%), and Paladin against Night Elf (44%).
-- The meta has been very stable over seasons 21–25 ([fig 12](figures/12_hero_meta_over_time.png)). The
+- The meta has been very stable over seasons 21–25 ([fig 08](figures/08_heroes.png)). The
   only clear trend: Undead players open Crypt Lord less (30% → 21%) and Lich more.
 
-## Ratings
+## Ratings and predicting the winner
 
-- **A rating gap of 100 MMR means a 65% win chance**, 200 means 78%, 300 means 87%
-  ([fig 13](figures/13_rating_gap.png)). Half of all games have a gap under 27 points.
-- **The higher-rated player wins 56.6% of games.** That is the ceiling for any system that only knows
-  ratings, because most games are close ([fig 14](figures/14_rating_systems.png)).
-- **A Glicko rating replayed from scratch picks the winner more often (59.0%)** than W3Champions' MMR
-  (56.6%) or Elo (56.0–56.2%). Glicko tracks how certain each rating is, so new and returning players move
-  faster. W3Champions' predicted chances are well calibrated.
+All on the newest 20% of games (1.7 million), using only what is known before the game starts
+([fig 11](figures/11_ratings_prediction.png)).
 
-## Predicting the winner
-
-Tested on the newest 20% of games (1.7 million), using only what is known before the game starts
-([fig 20](figures/20_predict_winner.png)).
+- **A rating gap of 100 MMR means a 65% win chance**, 200 means 78%, 300 means 87%. But half of all
+  games have a gap under 27 points, so most games are close.
 
 | Method | Picks the winner |
 |---|---|
 | Higher W3Champions MMR wins | 56.4% |
-| Our Glicko | 58.1% |
+| Our Elo, replayed from scratch | 55.9% |
+| Our Glicko, replayed from scratch | 58.1% |
 | Learned rating model | 60.5% |
 | Machine learning (LightGBM) with all features | **62.2%** |
 
+- **Glicko beats MMR and Elo** because it tracks how certain each rating is, so new and returning players
+  move faster.
 - **The learned rating model does most of the work.** It learns a strength for each player overall, per
   race and per matchup, plus general matchup and map effects. Like Elo it updates after every game. It
   accounts for about half of the full model's predictive power.
@@ -103,7 +99,7 @@ Tested on the newest 20% of games (1.7 million), using only what is known before
 
 ## Player behaviour
 
-- **Losing streaks: the next game goes worse** ([fig 15](figures/15_streaks_tilt.png)). After 6+ losses
+- **Losing streaks: the next game goes worse** ([fig 12](figures/12_tilt_sessions_ping.png)). After 6+ losses
   in a row, players win only 41.6% of the next game, against what their rating predicts. After 6+ wins
   they win 54.6%.
 
@@ -111,21 +107,21 @@ Tested on the newest 20% of games (1.7 million), using only what is known before
   wins) streaks, and the rating follows only slowly.
 - **Players keep queuing after losses:** 74% start another game within 30 minutes after a loss, versus
   64% after a win.
-- **Longer sessions go slightly better** ([fig 16](figures/16_time_and_sessions.png)). The first game of a
+- **Longer sessions go slightly better** ([fig 12](figures/12_tilt_sessions_ping.png)). The first game of a
   session is at 49.4%, and games 7 and later at about 50.9%. Players warm up, or stop when they're not
   playing well.
 - **Time of day:** European players are weakest around 5–9 in the morning (49.0–49.7%). Korean and Chinese
   players do better than their ratings at all hours (51–52%). This is likely a rating-pool effect
   (players from different regions meet less often), not a real strength difference.
-- **Ping** ([fig 17](figures/17_ping.png)): a connection over 100 ms worse than the opponent's costs
+- **Ping** ([fig 12](figures/12_tilt_sessions_ping.png)): a connection over 100 ms worse than the opponent's costs
   about 1.7 points (48.3%). 100 ms better gives 51.7%.
-- **Race loyalty** ([fig 18](figures/18_race_switching.png)): 57% of players with 50+ games play their main
+- **Race loyalty** ([fig 10](figures/10_race_choice.png)): 57% of players with 50+ games play their main
   race in 95% or more of their games. Off-race games go slightly worse (49.4% versus 50.5%). Each race has
   its own MMR on W3Champions, so some of this is the separate rating, not the player.
-- **Random** ([fig 08](figures/08_random_players.png)): Random games go 50.5%, chosen races 49.9%.
+- **Random** ([fig 10](figures/10_race_choice.png)): Random games go 50.5%, chosen races 49.9%.
   Random Orc wins 53.1% and Random Night Elf only 48.2%. The likely reason is that Random has its own
   rating, which is an average over all four races.
-- **Smurfs** ([fig 19](figures/19_smurfs.png)): 598 new accounts won 16+ of their first 20 games. If
+- **Smurfs** ([fig 13](figures/13_smurfs.png)): 598 new accounts won 16+ of their first 20 games. If
   results followed ratings, about 268 would. So about 330 accounts (1% of new accounts) look like
   experienced players on a fresh account. The share peaked in 2023–2024 (up to 6–7% of new accounts in
   some months).
@@ -142,6 +138,6 @@ Tested on the newest 20% of games (1.7 million), using only what is known before
 - **Map names are missing before mid-2022** (seasons 0–11). They are translated from the map file names,
   so a few old map versions may be merged.
 - **Some patches coincide with a new ladder season** (new map pool, rating reset). These are marked † in
-  [fig 22](figures/22_patch_effects.png); part of their change may come from the season start.
+  [fig 05](figures/05_patch_effects.png); part of their change may come from the season start.
 - **December 2026 is a partial month** (data until 15 December).
 - **Correlation, not causation**, for everything about behaviour: tilt, sessions, ping and time of day.

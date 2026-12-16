@@ -11,7 +11,9 @@ group of information more at each step, to show what each group adds:
   5. + player history (experience, streaks, sessions, form, rating trend, results on this map, in this
        matchup and against this opponent, progress in the season)
 Trained on the older 80% of games, tested on the newest 20%. Needs ratings.py, behaviour.py and features.py.
+Draws figure 11. `predict.py --figure-only` redraws it from the saved results without retraining (a minute).
 """
+import json
 import math
 import os
 import sys
@@ -22,7 +24,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import DATA, connect, pct_axis, plt, save, save_result, style, titled  # noqa: E402
+from common import DATA, RES, connect, pct_axis, plt, save, save_result, style, titled  # noqa: E402
 
 FEAT = ["g_r", "g_rd", "gr_r", "gr_rd", "gm_r", "gm_rd", "map_res", "map_n", "mu_res", "h2h_res", "h2h_n", "form",
         "trend", "season_games"]
@@ -111,6 +113,116 @@ def glicko_p(r1, d1, r2, d2):
     return 1 / (1 + 10 ** (-g * (r1 - r2) / 400))
 
 
+def load_single(c):
+    """Only the columns the single rating systems need (same games and order as load())."""
+    r = os.path.join(DATA, "pre_ratings.parquet")
+    f = os.path.join(DATA, "features.parquet")
+    return c.sql(f"""
+        with d as (select * from duel where team = hash(match_id) % 2)
+        select d.mid, d.won::int y, d.exp,
+               case when d.won then r.elo_winner else r.elo_loser end elo,
+               case when d.won then r.elo_loser else r.elo_winner end opp_elo,
+               f1.g_r, f1.g_rd, f2.g_r opp_g_r, f2.g_rd opp_g_rd, f1.learned_logit
+        from d
+        join read_parquet('{r}') r on r.mid = d.mid
+        join read_parquet('{f}') f1 on f1.mid = d.mid and f1.pid = d.pid
+        join read_parquet('{f}') f2 on f2.mid = d.mid and f2.pid = d.opp_pid
+        order by d.mid
+    """).df()
+
+
+def single_systems(te):
+    """Rating systems on their own, no machine learning."""
+    y = te.y.to_numpy()
+    elo = (te.elo - te.opp_elo).to_numpy(np.float64)
+    return {
+        "W3Champions MMR": scores(te.exp.fillna(0.5).to_numpy(np.float64), y),
+        "Elo (ours)": scores(1 / (1 + 10 ** (-elo / 400)), y),
+        "Glicko (ours)": scores(glicko_p(te.g_r.astype(float), te.g_rd.astype(float), te.opp_g_r.astype(float),
+                                         te.opp_g_rd.astype(float)).to_numpy(np.float64), y),
+        "Learned rating model": scores(1 / (1 + np.exp(-te.learned_logit.to_numpy(np.float64))), y),
+    }
+
+
+def figure(single, steps, imp):
+    """Figure 11: what a rating gap is worth, how often each method picks the winner, what the best model uses."""
+    from matplotlib.patches import Patch
+    from matplotlib.ticker import FuncFormatter, MultipleLocator
+    curve = json.load(open(os.path.join(RES, "ratings.json")))["mmr_curve"]
+    fig, axes = plt.subplots(1, 3, figsize=(20, 7.2), gridspec_kw={"width_ratios": [1, 1.05, 1]})
+    # a: rating gap
+    ax = axes[0]
+    b = pd.DataFrame(curve["bins"])
+    k = curve["k"]
+    ax.scatter(b.gap, b.win, s=np.clip(b.games / b.games.max() * 260, 10, 260), color="#4a6fa5", alpha=0.7,
+               label="actual games")
+    xs = np.linspace(-500, 500, 200)
+    ax.plot(xs, 1 / (1 + np.exp(-k * xs)), color="#d08c2b", lw=2.5, label="fitted curve")
+    for g_ in (100, 200, 300):
+        p_ = 1 / (1 + np.exp(-k * g_))
+        ax.annotate(f"{g_} ahead: {p_:.0%}", (g_, p_), xytext=(g_ + 25, p_ - 0.1), fontsize=10,
+                    arrowprops=dict(arrowstyle="-", color="#999999"))
+    ax.axhline(0.5, color="#333333", lw=1, ls="--", alpha=0.6)
+    ax.axvline(0, color="#333333", lw=1, ls="--", alpha=0.6)
+    ax.set_xlabel("rating gap before the game (your MMR minus your opponent's)")
+    ax.set_ylabel("how often you win")
+    pct_axis(ax)
+    ax.legend(loc="upper left")
+    ax.set_title(f"What a rating gap is worth\n(half of all games: gap under {curve['median_gap']:.0f})", fontsize=12.5)
+    # b: methods
+    ax = axes[1]
+    # the middle steps add almost nothing, so show the first, the second and the last
+    keys = list(steps)
+    show = [(f"ML: {keys[0]} only", keys[0]), (f"ML {keys[1]}", keys[1]),
+            ("ML + races, map, ping, history", keys[-1])]
+    names = ["Coin flip"] + list(single) + [n for n, _ in show]
+    acc = [0.5] + [v["accuracy"] for v in single.values()] + [steps[k]["accuracy"] for _, k in show]
+    cols = ["#bbbbbb", "#d08c2b", "#b9a3d8", "#9a7fc4", "#7b4fb3"] + ["#4a6fa5"] * len(show)
+    yy = np.arange(len(names))
+    ax.barh(yy, acc, color=cols[:len(names)])
+    for yi, a in enumerate(acc):
+        ax.annotate(f"{a:.1%}", (a, yi), xytext=(5, 0), textcoords="offset points", va="center", fontsize=10.5,
+                    fontweight="bold")
+    ax.set_yticks(yy, names)
+    ax.invert_yaxis()
+    ax.axhline(len(single) + 0.5, color="#999999", lw=0.8, ls="--")
+    ax.set_xlim(0.45, max(acc) + 0.045)
+    ax.xaxis.set_major_locator(MultipleLocator(0.04))
+    pct_axis(ax, "x")
+    ax.set_xlabel("games where the winner was picked correctly")
+    ax.set_title("How often each method picks the winner\n(newest 20% of games, before they start)", fontsize=12.5)
+    # c: importance
+    ax = axes[2]
+    top = pd.Series(imp).sort_values(ascending=False).head(12)[::-1]
+    group = {f: name for name, add in STEPS for f in add}
+    ax.barh(range(len(top)), top, color=[GCOL[group[f]] for f in top.index])
+    ax.set_yticks(range(len(top)), [NICE.get(f, f) for f in top.index])
+    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0%}"))
+    ax.set_xlabel("share of the best model's predictive power")
+    ax.legend(handles=[Patch(color=v, label=k.replace("+ ", "")) for k, v in GCOL.items()], loc="lower right")
+    ax.set_title("What the best model relies on\n(mostly how strong each player is)", fontsize=12.5)
+    titled(fig, "How predictable is a game before it starts?",
+           "Left: the higher-rated player wins more often, but most games are close. Middle: rating systems on their "
+           "own (Elo and Glicko replay every game from scratch; the learned model rates each player overall, per race "
+           "and per matchup) and a machine-learning model (ML, gradient-boosted trees) given more and more information. Right: what that model "
+           "uses most. Even the best model gets about 4 in 10 games wrong.")
+    save(fig, "11_ratings_prediction")
+
+
+def figure_only():
+    """Redraw figure 11 without retraining: recompute the single systems, reuse the saved model results."""
+    style()
+    c = connect()
+    df = load_single(c)
+    te = df.iloc[int(len(df) * 0.8):]
+    res = json.load(open(os.path.join(RES, "predict.json")))
+    res["single_systems"] = single_systems(te)
+    for k, v in res["single_systems"].items():
+        print(k, v)
+    save_result("predict", res)
+    figure(res["single_systems"], res["steps"], res["importance"])
+
+
 def main():
     style()
     c = connect()
@@ -133,11 +245,7 @@ def main():
     y = te.y.to_numpy()
     va_cut = int(len(tr) * 0.9)
 
-    single = {  # rating systems on their own, no machine learning
-        "Higher MMR wins": scores(te.exp.fillna(0.5).to_numpy(), y),
-        "Our Glicko": scores(glicko_p(te.g_r, te.g_rd, te.opp_g_r, te.opp_g_rd).to_numpy(np.float64), y),
-        "Learned rating model": scores(1 / (1 + np.exp(-te.learned_logit.to_numpy(np.float64))), y),
-    }
+    single = single_systems(te)
     for k, v in single.items():
         print(k, v)
     results, feats, model = {}, [], None
@@ -155,44 +263,10 @@ def main():
     imp = pd.Series(model.feature_importance("gain"), index=feats).sort_values(ascending=False)
     imp = imp / imp.sum()
 
-    fig, axes = plt.subplots(1, 2, figsize=(16, 7), gridspec_kw={"width_ratios": [1, 1.1]})
-    ax = axes[0]
-    names = ["Coin flip"] + list(single) + [f"ML: {n}" for n in results]
-    acc = [0.5] + [v["accuracy"] for v in single.values()] + [results[n]["accuracy"] for n in results]
-    cols = ["#bbbbbb", "#d08c2b", "#9a7fc4", "#7b4fb3"] + ["#4a6fa5"] * len(results)
-    yy = np.arange(len(names))
-    ax.barh(yy, acc, color=cols)
-    for yi, a in enumerate(acc):
-        ax.annotate(f"{a:.1%}", (a, yi), xytext=(5, 0), textcoords="offset points", va="center", fontsize=11,
-                    fontweight="bold")
-    ax.set_yticks(yy, names)
-    ax.invert_yaxis()
-    ax.axhline(len(single) + 0.5, color="#999999", lw=0.8, ls="--")
-    ax.set_xlim(0.45, max(acc) + 0.04)
-    from matplotlib.ticker import FuncFormatter, MultipleLocator
-    ax.xaxis.set_major_locator(MultipleLocator(0.02))
-    pct_axis(ax, "x")
-    ax.set_xlabel("games where the winner was picked correctly (newest 20% of games)")
-    ax.set_title("How often each method picks the winner", fontsize=13)
-    ax = axes[1]
-    top = imp.head(16)[::-1]
-    group = {f: name for name, add in STEPS for f in add}
-    ax.barh(range(len(top)), top, color=[GCOL[group[f]] for f in top.index])
-    ax.set_yticks(range(len(top)), [NICE.get(f, f) for f in top.index])
-    ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0%}"))
-    ax.set_xlabel("share of the full model's predictive power")
-    from matplotlib.patches import Patch
-    ax.legend(handles=[Patch(color=v, label=k.replace("+ ", "")) for k, v in GCOL.items()], loc="lower right")
-    ax.set_title("What the full model relies on", fontsize=13)
-    titled(fig, "Can we predict who wins before the game starts?",
-           "Tested on the newest 20% of games, using only what is known before the game. Above the dashed line: "
-           "single rating systems. Our learned rating model gives each player a strength overall, per race and per "
-           "matchup, plus general matchup and map effects, updated after every game. Below: a machine-learning "
-           "model (gradient-boosted trees) that gets more information at each step.")
-    save(fig, "20_predict_winner")
+    figure(single, results, imp.round(4).to_dict())
     save_result("predict", {"single_systems": single, "steps": results, "importance": imp.round(4).to_dict(),
                             "test_matches": int(len(te))})
 
 
 if __name__ == "__main__":
-    main()
+    figure_only() if "--figure-only" in sys.argv else main()

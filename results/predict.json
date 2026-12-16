@@ -1,12 +1,16 @@
 {
  "single_systems": {
-  "Higher MMR wins": {
+  "W3Champions MMR": {
    "accuracy": 0.5640469463460462,
-   "log_loss": 0.6751251193122868
+   "log_loss": 0.6751251194539498
   },
-  "Our Glicko": {
+  "Elo (ours)": {
+   "accuracy": 0.5591860607023531,
+   "log_loss": 0.6751950812227543
+  },
+  "Glicko (ours)": {
    "accuracy": 0.5814048673330524,
-   "log_loss": 0.6751235651033476
+   "log_loss": 0.6751235651067364
   },
   "Learned rating model": {
    "accuracy": 0.6047560001197376,

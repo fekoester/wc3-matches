@@ -9,7 +9,7 @@ All games come from the public match history of [W3Champions](https://w3champion
 ladder for Warcraft III: Reforged. This project is not affiliated with W3Champions or Blizzard. Thanks to
 the W3Champions team for running the ladder and keeping the match history open.
 
-![Race balance over time with every patch marked](figures/21_patch_timeline.png)
+![Race balance over time with every patch marked](figures/02_balance_timeline.png)
 
 ## Figures
 
@@ -18,27 +18,19 @@ language: [RESULTS.md](RESULTS.md).**
 
 | | Figure | Question |
 |---|---|---|
-| 00 | [Overview](figures/00_overview.png) | How many games and players, month by month? |
-| 01 | [Race popularity](figures/01_race_popularity.png) | Which races do people play, and how has that changed? |
-| 02 | [Race win rates over time](figures/02_race_winrate_over_time.png) | Is any race stronger than the others? |
-| 03 | [Matchup matrix](figures/03_matchup_matrix.png) | Who beats whom? |
-| 04 | [Matchups over time](figures/04_matchups_over_time.png) | When did the balance of each matchup shift? |
-| 05 | [Maps and matchups](figures/05_maps_matchups.png) | Which maps favour which race? |
-| 06 | [Balance by skill](figures/06_balance_by_skill.png) | Is balance different for beginners and top players? |
-| 07 | [Game length](figures/07_game_length.png) | Which races win short games and which win long ones? |
-| 08 | [Random players](figures/08_random_players.png) | Do Random players do worse? |
-| 09 | [Races by region](figures/09_race_by_region.png) | Do Europe, China, Korea and others prefer different races? |
-| 10–12 | [Hero openers](figures/10_hero_openers.png), [vs race](figures/11_hero_opener_vs_race.png), [meta](figures/12_hero_meta_over_time.png) | Which first hero, and how the hero meta changed (from season 21 on) |
-| 13 | [Rating gap](figures/13_rating_gap.png) | How much does a rating lead help? |
-| 14 | [Rating systems](figures/14_rating_systems.png) | Does W3Champions' MMR, Elo or Glicko predict the winner best? |
-| 15 | [Streaks and tilt](figures/15_streaks_tilt.png) | Do you play worse after a losing streak? |
-| 16 | [Time and sessions](figures/16_time_and_sessions.png) | Does the hour of day or the number of games in a row matter? |
-| 17 | [Ping](figures/17_ping.png) | How much does a worse connection cost? |
-| 18 | [Race switching](figures/18_race_switching.png) | How much worse are players on their off-race? |
-| 19 | [Smurfs](figures/19_smurfs.png) | How many new accounts win far too often? |
-| 20 | [Predicting the winner](figures/20_predict_winner.png) | How well can machine learning predict who wins? |
-| 21 | [Patch timeline](figures/21_patch_timeline.png) | Race win rates, picks and game length with every patch and season |
-| 22 | [Patch effects](figures/22_patch_effects.png) | Which patches really changed who wins? |
+| 01 | [Overview](figures/01_overview.png) | How many games and players, month by month? |
+| 02 | [Balance timeline](figures/02_balance_timeline.png) | Race win rates, race picks and game length over six years, with every patch and season |
+| 03 | [Who beats whom](figures/03_who_beats_whom.png) | Every matchup, and whether balance differs for beginners and top players |
+| 04 | [Matchups over time](figures/04_matchups_over_time.png) | When did the balance of each matchup shift, and was it a patch? |
+| 05 | [Patch effects](figures/05_patch_effects.png) | Which patches really changed who wins? |
+| 06 | [Game length](figures/06_game_length.png) | Which races win short games and which win long ones? |
+| 07 | [Maps](figures/07_maps.png) | Which maps favour which race? |
+| 08 | [Heroes](figures/08_heroes.png) | Which first hero works best, overall and against each race? (season 21 on) |
+| 09 | [Regions](figures/09_regions.png) | Do Europe, China, Korea and others prefer different races? |
+| 10 | [Race choice](figures/10_race_choice.png) | Do players stick to one race, and how do off-races and Random do? |
+| 11 | [Ratings and prediction](figures/11_ratings_prediction.png) | What is a rating gap worth, and how well can anything predict the winner? |
+| 12 | [Tilt, sessions, ping](figures/12_tilt_sessions_ping.png) | Do losing streaks, long sessions or a bad connection cost games? |
+| 13 | [Smurfs](figures/13_smurfs.png) | How many new accounts win far too often? |
 
 ## How the numbers are made
 
@@ -85,13 +77,13 @@ prediction step). The steps:
 |---|---|
 | `build.py` | raw pages → one parquet table per mode and season (`data/tables/`) |
 | `analysis/prepare.py` | the 1v1 `duel` table (each game from both sides) and the fitted rating curve |
-| `analysis/race_balance.py` | figures 00–09 |
-| `analysis/heroes.py` | figures 10–12 |
-| `analysis/ratings.py` | figures 13–14 (Elo and Glicko, numba-compiled) |
-| `analysis/behaviour.py` | figures 15–19 |
-| `analysis/patches.py` | figures 21–22 |
+| `analysis/race_balance.py` | figures 01, 03, 04, 06, 07, 09 |
+| `analysis/heroes.py` | figure 08 |
+| `analysis/ratings.py` | our Elo and Glicko (numba-compiled) and the rating-gap curve, for figure 11 |
+| `analysis/behaviour.py` | figures 10, 12, 13 |
+| `analysis/patches.py` | figures 02, 05 |
 | `analysis/features.py` | pre-game features: Glicko per account, race and matchup; the learned rating model; map, matchup and head-to-head records |
-| `analysis/predict.py` | figure 20 (LightGBM) |
+| `analysis/predict.py` | figure 11 (LightGBM). `--figure-only` redraws it from the saved results in seconds |
 
 ### API notes
 
