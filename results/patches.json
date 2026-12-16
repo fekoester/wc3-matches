@@ -1,0 +1,1053 @@
+{
+ "patch_effects": [
+  {
+   "version": "1.33.0",
+   "date": "2022-08-18",
+   "kind": "balance",
+   "Human": {
+    "change": -0.001,
+    "se": 0.0035,
+    "before": 0.4966,
+    "after": 0.4956
+   },
+   "Orc": {
+    "change": -0.0039,
+    "se": 0.0034,
+    "before": 0.5066,
+    "after": 0.5027
+   },
+   "NightElf": {
+    "change": 0.0073,
+    "se": 0.0034,
+    "before": 0.4957,
+    "after": 0.503
+   },
+   "Undead": {
+    "change": -0.0029,
+    "se": 0.0038,
+    "before": 0.5012,
+    "after": 0.4983
+   },
+   "Human vs Orc": {
+    "change": 0.0037,
+    "se": 0.0058,
+    "before": 0.4875,
+    "after": 0.4912
+   },
+   "Human vs NightElf": {
+    "change": -0.0077,
+    "se": 0.0058,
+    "before": 0.5074,
+    "after": 0.4997
+   },
+   "Human vs Undead": {
+    "change": 0.0017,
+    "se": 0.0066,
+    "before": 0.4945,
+    "after": 0.4961
+   },
+   "Orc vs NightElf": {
+    "change": -0.0063,
+    "se": 0.0057,
+    "before": 0.4888,
+    "after": 0.4825
+   },
+   "Orc vs Undead": {
+    "change": -0.0029,
+    "se": 0.0065,
+    "before": 0.5233,
+    "after": 0.5204
+   },
+   "NightElf vs Undead": {
+    "change": 0.0094,
+    "se": 0.0065,
+    "before": 0.4786,
+    "after": 0.488
+   }
+  },
+  {
+   "version": "1.34.0",
+   "date": "2022-12-01",
+   "kind": "other",
+   "Human": {
+    "change": -0.0025,
+    "se": 0.0032,
+    "before": 0.4942,
+    "after": 0.4917
+   },
+   "Orc": {
+    "change": 0.0004,
+    "se": 0.0031,
+    "before": 0.5056,
+    "after": 0.506
+   },
+   "NightElf": {
+    "change": 0.0035,
+    "se": 0.0032,
+    "before": 0.4982,
+    "after": 0.5017
+   },
+   "Undead": {
+    "change": -0.0012,
+    "se": 0.0033,
+    "before": 0.5018,
+    "after": 0.5006
+   },
+   "Human vs Orc": {
+    "change": 0.0053,
+    "se": 0.0053,
+    "before": 0.4905,
+    "after": 0.4958
+   },
+   "Human vs NightElf": {
+    "change": -0.0137,
+    "se": 0.0056,
+    "before": 0.5058,
+    "after": 0.492
+   },
+   "Human vs Undead": {
+    "change": 0.0005,
+    "se": 0.0058,
+    "before": 0.4862,
+    "after": 0.4867
+   },
+   "Orc vs NightElf": {
+    "change": 0.005,
+    "se": 0.0054,
+    "before": 0.4811,
+    "after": 0.486
+   },
+   "Orc vs Undead": {
+    "change": 0.0013,
+    "se": 0.0056,
+    "before": 0.528,
+    "after": 0.5292
+   },
+   "NightElf vs Undead": {
+    "change": 0.0031,
+    "se": 0.0059,
+    "before": 0.4772,
+    "after": 0.4803
+   }
+  },
+  {
+   "version": "1.35.0",
+   "date": "2023-01-19",
+   "kind": "balance",
+   "Human": {
+    "change": 0.0005,
+    "se": 0.0031,
+    "before": 0.4981,
+    "after": 0.4986
+   },
+   "Orc": {
+    "change": -0.0052,
+    "se": 0.0031,
+    "before": 0.5015,
+    "after": 0.4964
+   },
+   "NightElf": {
+    "change": 0.0102,
+    "se": 0.0031,
+    "before": 0.5009,
+    "after": 0.5111
+   },
+   "Undead": {
+    "change": -0.0069,
+    "se": 0.0033,
+    "before": 0.4995,
+    "after": 0.4926
+   },
+   "Human vs Orc": {
+    "change": 0.0198,
+    "se": 0.0052,
+    "before": 0.4989,
+    "after": 0.5188
+   },
+   "Human vs NightElf": {
+    "change": -0.0308,
+    "se": 0.0052,
+    "before": 0.5013,
+    "after": 0.4705
+   },
+   "Human vs Undead": {
+    "change": 0.0173,
+    "se": 0.0057,
+    "before": 0.4934,
+    "after": 0.5107
+   },
+   "Orc vs NightElf": {
+    "change": 0.0114,
+    "se": 0.0053,
+    "before": 0.4788,
+    "after": 0.4902
+   },
+   "Orc vs Undead": {
+    "change": -0.0029,
+    "se": 0.0058,
+    "before": 0.5277,
+    "after": 0.5248
+   },
+   "NightElf vs Undead": {
+    "change": 0.008,
+    "se": 0.0058,
+    "before": 0.4795,
+    "after": 0.4875
+   }
+  },
+  {
+   "version": "1.35.0a",
+   "date": "2023-03-22",
+   "kind": "balance",
+   "Human": {
+    "change": 0.0003,
+    "se": 0.0029,
+    "before": 0.4981,
+    "after": 0.4984
+   },
+   "Orc": {
+    "change": 0.0053,
+    "se": 0.0031,
+    "before": 0.4994,
+    "after": 0.5047
+   },
+   "NightElf": {
+    "change": -0.0091,
+    "se": 0.0031,
+    "before": 0.5053,
+    "after": 0.4962
+   },
+   "Undead": {
+    "change": 0.004,
+    "se": 0.0033,
+    "before": 0.497,
+    "after": 0.501
+   },
+   "Human vs Orc": {
+    "change": -0.0008,
+    "se": 0.0049,
+    "before": 0.5152,
+    "after": 0.5144
+   },
+   "Human vs NightElf": {
+    "change": 0.0057,
+    "se": 0.0049,
+    "before": 0.4754,
+    "after": 0.481
+   },
+   "Human vs Undead": {
+    "change": -0.0046,
+    "se": 0.0054,
+    "before": 0.5051,
+    "after": 0.5006
+   },
+   "Orc vs NightElf": {
+    "change": 0.006,
+    "se": 0.0053,
+    "before": 0.5014,
+    "after": 0.5074
+   },
+   "Orc vs Undead": {
+    "change": 0.0105,
+    "se": 0.0058,
+    "before": 0.5173,
+    "after": 0.5277
+   },
+   "NightElf vs Undead": {
+    "change": -0.018,
+    "se": 0.0058,
+    "before": 0.4861,
+    "after": 0.468
+   }
+  },
+  {
+   "version": "1.36.0",
+   "date": "2023-05-09",
+   "kind": "balance",
+   "Human": {
+    "change": 0.0083,
+    "se": 0.0031,
+    "before": 0.4991,
+    "after": 0.5074
+   },
+   "Orc": {
+    "change": -0.0131,
+    "se": 0.0032,
+    "before": 0.5046,
+    "after": 0.4915
+   },
+   "NightElf": {
+    "change": 0.0003,
+    "se": 0.0033,
+    "before": 0.4962,
+    "after": 0.4965
+   },
+   "Undead": {
+    "change": 0.0041,
+    "se": 0.0034,
+    "before": 0.5001,
+    "after": 0.5042
+   },
+   "Human vs Orc": {
+    "change": 0.0115,
+    "se": 0.0052,
+    "before": 0.5115,
+    "after": 0.5229
+   },
+   "Human vs NightElf": {
+    "change": 0.0137,
+    "se": 0.0053,
+    "before": 0.4783,
+    "after": 0.492
+   },
+   "Human vs Undead": {
+    "change": -0.0019,
+    "se": 0.0056,
+    "before": 0.5081,
+    "after": 0.5062
+   },
+   "Orc vs NightElf": {
+    "change": -0.0116,
+    "se": 0.0056,
+    "before": 0.5091,
+    "after": 0.4975
+   },
+   "Orc vs Undead": {
+    "change": -0.017,
+    "se": 0.0059,
+    "before": 0.5204,
+    "after": 0.5034
+   },
+   "NightElf vs Undead": {
+    "change": 0.0057,
+    "se": 0.0061,
+    "before": 0.4691,
+    "after": 0.4748
+   }
+  },
+  {
+   "version": "1.36.1",
+   "date": "2023-11-20",
+   "kind": "balance",
+   "Human": {
+    "change": 0.0151,
+    "se": 0.0035,
+    "before": 0.5004,
+    "after": 0.5155
+   },
+   "Orc": {
+    "change": 0.0073,
+    "se": 0.0037,
+    "before": 0.4985,
+    "after": 0.5058
+   },
+   "NightElf": {
+    "change": -0.0131,
+    "se": 0.0037,
+    "before": 0.4979,
+    "after": 0.4847
+   },
+   "Undead": {
+    "change": -0.0127,
+    "se": 0.004,
+    "before": 0.5037,
+    "after": 0.491
+   },
+   "Human vs Orc": {
+    "change": 0.0048,
+    "se": 0.0058,
+    "before": 0.5175,
+    "after": 0.5224
+   },
+   "Human vs NightElf": {
+    "change": 0.0223,
+    "se": 0.0059,
+    "before": 0.4822,
+    "after": 0.5045
+   },
+   "Human vs Undead": {
+    "change": 0.0193,
+    "se": 0.0066,
+    "before": 0.5012,
+    "after": 0.5206
+   },
+   "Orc vs NightElf": {
+    "change": 0.013,
+    "se": 0.0063,
+    "before": 0.5096,
+    "after": 0.5226
+   },
+   "Orc vs Undead": {
+    "change": 0.0185,
+    "se": 0.007,
+    "before": 0.5076,
+    "after": 0.5261
+   },
+   "NightElf vs Undead": {
+    "change": 0.0002,
+    "se": 0.0071,
+    "before": 0.4781,
+    "after": 0.4783
+   }
+  },
+  {
+   "version": "1.36.2",
+   "date": "2024-06-04",
+   "kind": "balance",
+   "Human": {
+    "change": -0.0028,
+    "se": 0.0036,
+    "before": 0.5082,
+    "after": 0.5054
+   },
+   "Orc": {
+    "change": -0.0062,
+    "se": 0.0038,
+    "before": 0.4973,
+    "after": 0.4911
+   },
+   "NightElf": {
+    "change": 0.009,
+    "se": 0.0038,
+    "before": 0.4962,
+    "after": 0.5052
+   },
+   "Undead": {
+    "change": 0.0013,
+    "se": 0.0041,
+    "before": 0.4967,
+    "after": 0.498
+   },
+   "Human vs Orc": {
+    "change": -0.0009,
+    "se": 0.006,
+    "before": 0.5227,
+    "after": 0.5217
+   },
+   "Human vs NightElf": {
+    "change": -0.0027,
+    "se": 0.0061,
+    "before": 0.489,
+    "after": 0.4863
+   },
+   "Human vs Undead": {
+    "change": -0.0066,
+    "se": 0.0067,
+    "before": 0.514,
+    "after": 0.5074
+   },
+   "Orc vs NightElf": {
+    "change": -0.0157,
+    "se": 0.0066,
+    "before": 0.51,
+    "after": 0.4943
+   },
+   "Orc vs Undead": {
+    "change": -0.0069,
+    "se": 0.0072,
+    "before": 0.5118,
+    "after": 0.5049
+   },
+   "NightElf vs Undead": {
+    "change": 0.0118,
+    "se": 0.0073,
+    "before": 0.4811,
+    "after": 0.4929
+   }
+  },
+  {
+   "version": "2.0.0",
+   "date": "2024-11-13",
+   "kind": "major",
+   "Human": {
+    "change": -0.0057,
+    "se": 0.0039,
+    "before": 0.5073,
+    "after": 0.5016
+   },
+   "Orc": {
+    "change": 0.0002,
+    "se": 0.0041,
+    "before": 0.5027,
+    "after": 0.5029
+   },
+   "NightElf": {
+    "change": 0.0004,
+    "se": 0.0042,
+    "before": 0.497,
+    "after": 0.4974
+   },
+   "Undead": {
+    "change": 0.0068,
+    "se": 0.0045,
+    "before": 0.4904,
+    "after": 0.4972
+   },
+   "Human vs Orc": {
+    "change": -0.003,
+    "se": 0.0064,
+    "before": 0.5156,
+    "after": 0.5125
+   },
+   "Human vs NightElf": {
+    "change": 0.0021,
+    "se": 0.0066,
+    "before": 0.4945,
+    "after": 0.4966
+   },
+   "Human vs Undead": {
+    "change": -0.0186,
+    "se": 0.0073,
+    "before": 0.5126,
+    "after": 0.494
+   },
+   "Orc vs NightElf": {
+    "change": -0.0034,
+    "se": 0.0072,
+    "before": 0.5113,
+    "after": 0.5079
+   },
+   "Orc vs Undead": {
+    "change": 0.0022,
+    "se": 0.0081,
+    "before": 0.5196,
+    "after": 0.5218
+   },
+   "NightElf vs Undead": {
+    "change": -0.0003,
+    "se": 0.0084,
+    "before": 0.495,
+    "after": 0.4947
+   }
+  },
+  {
+   "version": "2.0.1",
+   "date": "2024-12-17",
+   "kind": "other",
+   "Human": {
+    "change": 0.0026,
+    "se": 0.0045,
+    "before": 0.5042,
+    "after": 0.5068
+   },
+   "Orc": {
+    "change": -0.0012,
+    "se": 0.0048,
+    "before": 0.4992,
+    "after": 0.498
+   },
+   "NightElf": {
+    "change": -0.0028,
+    "se": 0.0049,
+    "before": 0.4985,
+    "after": 0.4958
+   },
+   "Undead": {
+    "change": 0.0015,
+    "se": 0.0052,
+    "before": 0.4969,
+    "after": 0.4984
+   },
+   "Human vs Orc": {
+    "change": 0.0078,
+    "se": 0.0075,
+    "before": 0.5153,
+    "after": 0.523
+   },
+   "Human vs NightElf": {
+    "change": -0.0026,
+    "se": 0.0076,
+    "before": 0.4969,
+    "after": 0.4942
+   },
+   "Human vs Undead": {
+    "change": 0.0027,
+    "se": 0.0084,
+    "before": 0.499,
+    "after": 0.5017
+   },
+   "Orc vs NightElf": {
+    "change": -0.0008,
+    "se": 0.0084,
+    "before": 0.5031,
+    "after": 0.5023
+   },
+   "Orc vs Undead": {
+    "change": 0.0058,
+    "se": 0.0093,
+    "before": 0.5178,
+    "after": 0.5235
+   },
+   "NightElf vs Undead": {
+    "change": -0.0148,
+    "se": 0.0096,
+    "before": 0.493,
+    "after": 0.4782
+   }
+  },
+  {
+   "version": "2.0.2",
+   "date": "2025-04-15",
+   "kind": "balance",
+   "Human": {
+    "change": -0.0156,
+    "se": 0.0026,
+    "before": 0.5028,
+    "after": 0.4872
+   },
+   "Orc": {
+    "change": -0.0065,
+    "se": 0.0025,
+    "before": 0.5035,
+    "after": 0.497
+   },
+   "NightElf": {
+    "change": 0.0209,
+    "se": 0.0026,
+    "before": 0.4998,
+    "after": 0.5207
+   },
+   "Undead": {
+    "change": 0.0013,
+    "se": 0.0029,
+    "before": 0.4921,
+    "after": 0.4934
+   },
+   "Human vs Orc": {
+    "change": -0.0107,
+    "se": 0.0042,
+    "before": 0.5115,
+    "after": 0.5007
+   },
+   "Human vs NightElf": {
+    "change": -0.0194,
+    "se": 0.0045,
+    "before": 0.4952,
+    "after": 0.4757
+   },
+   "Human vs Undead": {
+    "change": -0.017,
+    "se": 0.0052,
+    "before": 0.4993,
+    "after": 0.4823
+   },
+   "Orc vs NightElf": {
+    "change": -0.0311,
+    "se": 0.0042,
+    "before": 0.5154,
+    "after": 0.4843
+   },
+   "Orc vs Undead": {
+    "change": 0.0032,
+    "se": 0.0048,
+    "before": 0.5084,
+    "after": 0.5116
+   },
+   "NightElf vs Undead": {
+    "change": 0.0075,
+    "se": 0.0052,
+    "before": 0.5164,
+    "after": 0.5239
+   }
+  },
+  {
+   "version": "2.0.3",
+   "date": "2025-07-17",
+   "kind": "balance",
+   "Human": {
+    "change": -0.0074,
+    "se": 0.0038,
+    "before": 0.5017,
+    "after": 0.4943
+   },
+   "Orc": {
+    "change": 0.0054,
+    "se": 0.0037,
+    "before": 0.4977,
+    "after": 0.5032
+   },
+   "NightElf": {
+    "change": -0.0088,
+    "se": 0.0038,
+    "before": 0.5007,
+    "after": 0.4919
+   },
+   "Undead": {
+    "change": 0.013,
+    "se": 0.0042,
+    "before": 0.4999,
+    "after": 0.5129
+   },
+   "Human vs Orc": {
+    "change": -0.0128,
+    "se": 0.0062,
+    "before": 0.5179,
+    "after": 0.5051
+   },
+   "Human vs NightElf": {
+    "change": -0.0027,
+    "se": 0.0063,
+    "before": 0.4973,
+    "after": 0.4946
+   },
+   "Human vs Undead": {
+    "change": -0.0068,
+    "se": 0.0073,
+    "before": 0.4854,
+    "after": 0.4787
+   },
+   "Orc vs NightElf": {
+    "change": 0.0105,
+    "se": 0.0061,
+    "before": 0.5034,
+    "after": 0.5139
+   },
+   "Orc vs Undead": {
+    "change": -0.0115,
+    "se": 0.007,
+    "before": 0.5108,
+    "after": 0.4992
+   },
+   "NightElf vs Undead": {
+    "change": -0.0214,
+    "se": 0.0073,
+    "before": 0.5038,
+    "after": 0.4824
+   }
+  },
+  {
+   "version": "2.0.3a",
+   "date": "2025-09-15",
+   "kind": "balance",
+   "Human": {
+    "change": -0.0037,
+    "se": 0.0041,
+    "before": 0.506,
+    "after": 0.5023
+   },
+   "Orc": {
+    "change": 0.0039,
+    "se": 0.0041,
+    "before": 0.5002,
+    "after": 0.5042
+   },
+   "NightElf": {
+    "change": 0.0116,
+    "se": 0.0041,
+    "before": 0.491,
+    "after": 0.5026
+   },
+   "Undead": {
+    "change": -0.0148,
+    "se": 0.0046,
+    "before": 0.5037,
+    "after": 0.4889
+   },
+   "Human vs Orc": {
+    "change": -0.0169,
+    "se": 0.0069,
+    "before": 0.5203,
+    "after": 0.5034
+   },
+   "Human vs NightElf": {
+    "change": -0.0029,
+    "se": 0.0068,
+    "before": 0.5102,
+    "after": 0.5073
+   },
+   "Human vs Undead": {
+    "change": 0.0139,
+    "se": 0.008,
+    "before": 0.4802,
+    "after": 0.4941
+   },
+   "Orc vs NightElf": {
+    "change": -0.0107,
+    "se": 0.0067,
+    "before": 0.511,
+    "after": 0.5003
+   },
+   "Orc vs Undead": {
+    "change": 0.0071,
+    "se": 0.0078,
+    "before": 0.512,
+    "after": 0.519
+   },
+   "NightElf vs Undead": {
+    "change": 0.025,
+    "se": 0.008,
+    "before": 0.4952,
+    "after": 0.5203
+   }
+  },
+  {
+   "version": "2.0.4",
+   "date": "2026-01-26",
+   "kind": "balance",
+   "Human": {
+    "change": -0.0055,
+    "se": 0.004,
+    "before": 0.4984,
+    "after": 0.4928
+   },
+   "Orc": {
+    "change": -0.0057,
+    "se": 0.0038,
+    "before": 0.5077,
+    "after": 0.5019
+   },
+   "NightElf": {
+    "change": 0.0075,
+    "se": 0.0039,
+    "before": 0.4953,
+    "after": 0.5029
+   },
+   "Undead": {
+    "change": 0.0046,
+    "se": 0.0045,
+    "before": 0.4979,
+    "after": 0.5025
+   },
+   "Human vs Orc": {
+    "change": -0.0051,
+    "se": 0.0065,
+    "before": 0.5093,
+    "after": 0.5042
+   },
+   "Human vs NightElf": {
+    "change": -0.0124,
+    "se": 0.0066,
+    "before": 0.4988,
+    "after": 0.4864
+   },
+   "Human vs Undead": {
+    "change": 0.0027,
+    "se": 0.008,
+    "before": 0.4815,
+    "after": 0.4842
+   },
+   "Orc vs NightElf": {
+    "change": -0.0092,
+    "se": 0.0062,
+    "before": 0.5167,
+    "after": 0.5074
+   },
+   "Orc vs Undead": {
+    "change": -0.0151,
+    "se": 0.0075,
+    "before": 0.5169,
+    "after": 0.5018
+   },
+   "NightElf vs Undead": {
+    "change": 0.0,
+    "se": 0.0077,
+    "before": 0.5053,
+    "after": 0.5053
+   }
+  },
+  {
+   "version": "3.0.0",
+   "date": "2026-09-12",
+   "kind": "major",
+   "Human": {
+    "change": 0.0066,
+    "se": 0.0042,
+    "before": 0.4979,
+    "after": 0.5045
+   },
+   "Orc": {
+    "change": -0.0076,
+    "se": 0.0041,
+    "before": 0.506,
+    "after": 0.4984
+   },
+   "NightElf": {
+    "change": 0.0063,
+    "se": 0.0043,
+    "before": 0.495,
+    "after": 0.5013
+   },
+   "Undead": {
+    "change": -0.0061,
+    "se": 0.0047,
+    "before": 0.5007,
+    "after": 0.4946
+   },
+   "Human vs Orc": {
+    "change": 0.0044,
+    "se": 0.0067,
+    "before": 0.5039,
+    "after": 0.5083
+   },
+   "Human vs NightElf": {
+    "change": -0.0063,
+    "se": 0.0071,
+    "before": 0.5061,
+    "after": 0.4999
+   },
+   "Human vs Undead": {
+    "change": 0.0261,
+    "se": 0.0082,
+    "before": 0.4789,
+    "after": 0.505
+   },
+   "Orc vs NightElf": {
+    "change": -0.0073,
+    "se": 0.0069,
+    "before": 0.5044,
+    "after": 0.4971
+   },
+   "Orc vs Undead": {
+    "change": -0.0111,
+    "se": 0.0079,
+    "before": 0.521,
+    "after": 0.5099
+   },
+   "NightElf vs Undead": {
+    "change": 0.0051,
+    "se": 0.0085,
+    "before": 0.4955,
+    "after": 0.5006
+   }
+  },
+  {
+   "version": "3.0.1",
+   "date": "2026-10-19",
+   "kind": "other",
+   "Human": {
+    "change": 0.0001,
+    "se": 0.0044,
+    "before": 0.4966,
+    "after": 0.4967
+   },
+   "Orc": {
+    "change": 0.0014,
+    "se": 0.0042,
+    "before": 0.4993,
+    "after": 0.5006
+   },
+   "NightElf": {
+    "change": -0.0067,
+    "se": 0.0044,
+    "before": 0.5024,
+    "after": 0.4956
+   },
+   "Undead": {
+    "change": 0.0062,
+    "se": 0.005,
+    "before": 0.5025,
+    "after": 0.5088
+   },
+   "Human vs Orc": {
+    "change": 0.0018,
+    "se": 0.0069,
+    "before": 0.5027,
+    "after": 0.5045
+   },
+   "Human vs NightElf": {
+    "change": 0.0031,
+    "se": 0.0075,
+    "before": 0.4929,
+    "after": 0.496
+   },
+   "Human vs Undead": {
+    "change": -0.0064,
+    "se": 0.0087,
+    "before": 0.492,
+    "after": 0.4856
+   },
+   "Orc vs NightElf": {
+    "change": 0.0062,
+    "se": 0.007,
+    "before": 0.4975,
+    "after": 0.5037
+   },
+   "Orc vs Undead": {
+    "change": -0.0011,
+    "se": 0.0082,
+    "before": 0.5045,
+    "after": 0.5035
+   },
+   "NightElf vs Undead": {
+    "change": -0.0124,
+    "se": 0.009,
+    "before": 0.4951,
+    "after": 0.4827
+   }
+  }
+ ],
+ "normal_drift_95": {
+  "Human": 0.01,
+  "NightElf": 0.0086,
+  "Orc": 0.0087,
+  "Undead": 0.0106,
+  "Human vs Orc": 0.0178,
+  "Human vs NightElf": 0.0121,
+  "Human vs Undead": 0.018,
+  "Orc vs NightElf": 0.0125,
+  "Orc vs Undead": 0.0172,
+  "NightElf vs Undead": 0.0167
+ },
+ "changepoints": {
+  "shifts": [
+   {
+    "matchup": "Human vs Orc",
+    "month": "2023-01",
+    "days_to_nearest_patch": 18
+   },
+   {
+    "matchup": "Human vs Orc",
+    "month": "2025-03",
+    "days_to_nearest_patch": 45
+   },
+   {
+    "matchup": "Human vs NightElf",
+    "month": "2022-12",
+    "days_to_nearest_patch": 49
+   },
+   {
+    "matchup": "Human vs NightElf",
+    "month": "2025-06",
+    "days_to_nearest_patch": 46
+   },
+   {
+    "matchup": "Human vs Undead",
+    "month": "2023-01",
+    "days_to_nearest_patch": 18
+   },
+   {
+    "matchup": "Human vs Undead",
+    "month": "2025-04",
+    "days_to_nearest_patch": 14
+   },
+   {
+    "matchup": "Orc vs NightElf",
+    "month": "2023-02",
+    "days_to_nearest_patch": 13
+   },
+   {
+    "matchup": "Orc vs Undead",
+    "month": "2023-05",
+    "days_to_nearest_patch": 8
+   },
+   {
+    "matchup": "NightElf vs Undead",
+    "month": "2024-06",
+    "days_to_nearest_patch": 3
+   },
+   {
+    "matchup": "NightElf vs Undead",
+    "month": "2025-03",
+    "days_to_nearest_patch": 45
+   },
+   {
+    "matchup": "NightElf vs Undead",
+    "month": "2025-06",
+    "days_to_nearest_patch": 46
+   }
+  ],
+  "within_45_days_of_patch": 8,
+  "total": 11,
+  "share_of_months_within_45_days": 0.554
+ }
+}
