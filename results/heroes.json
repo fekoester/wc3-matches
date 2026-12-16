@@ -3,23 +3,23 @@
   "Human": {
    "Tinker": {
     "share": 0.0136,
-    "winrate": 0.5305
+    "winrate": 0.5307
    },
    "Firelord": {
     "share": 0.017,
-    "winrate": 0.5459
+    "winrate": 0.5457
    },
    "Blood Mage": {
     "share": 0.0237,
-    "winrate": 0.4421
+    "winrate": 0.442
    },
    "Dark Ranger": {
     "share": 0.0253,
-    "winrate": 0.5279
+    "winrate": 0.528
    },
    "Paladin": {
     "share": 0.0962,
-    "winrate": 0.5036
+    "winrate": 0.5038
    },
    "Mountain King": {
     "share": 0.1478,
@@ -33,11 +33,11 @@
   "Orc": {
    "Tauren Chieftain": {
     "share": 0.0562,
-    "winrate": 0.4977
+    "winrate": 0.4975
    },
    "Shadow Hunter": {
     "share": 0.0564,
-    "winrate": 0.4597
+    "winrate": 0.4596
    },
    "Far Seer": {
     "share": 0.3299,
@@ -45,49 +45,49 @@
    },
    "Blademaster": {
     "share": 0.5239,
-    "winrate": 0.5071
+    "winrate": 0.5072
    }
   },
   "NightElf": {
    "Tinker": {
     "share": 0.011,
-    "winrate": 0.5079
+    "winrate": 0.5075
    },
    "Pit Lord": {
     "share": 0.0137,
-    "winrate": 0.539
+    "winrate": 0.5389
    },
    "Brewmaster": {
     "share": 0.0218,
-    "winrate": 0.5154
+    "winrate": 0.5149
    },
    "Beastmaster": {
     "share": 0.0241,
-    "winrate": 0.5183
+    "winrate": 0.5181
    },
    "Priestess of the Moon": {
     "share": 0.0253,
-    "winrate": 0.4918
+    "winrate": 0.4919
    },
    "Naga Sea Witch": {
     "share": 0.0262,
-    "winrate": 0.5639
+    "winrate": 0.5636
    },
    "Firelord": {
     "share": 0.0273,
-    "winrate": 0.5116
+    "winrate": 0.5114
    },
    "Dark Ranger": {
     "share": 0.0312,
-    "winrate": 0.4931
+    "winrate": 0.493
    },
    "Warden": {
     "share": 0.0922,
-    "winrate": 0.4918
+    "winrate": 0.4915
    },
    "Keeper of the Grove": {
     "share": 0.132,
-    "winrate": 0.4835
+    "winrate": 0.4834
    },
    "Demon Hunter": {
     "share": 0.5883,
@@ -97,7 +97,7 @@
   "Undead": {
    "Pit Lord": {
     "share": 0.0219,
-    "winrate": 0.5283
+    "winrate": 0.5282
    },
    "Dark Ranger": {
     "share": 0.023,
@@ -105,19 +105,19 @@
    },
    "Dreadlord": {
     "share": 0.0922,
-    "winrate": 0.4931
+    "winrate": 0.4932
    },
    "Lich": {
     "share": 0.0926,
-    "winrate": 0.4866
+    "winrate": 0.4865
    },
    "Crypt Lord": {
     "share": 0.2405,
-    "winrate": 0.5422
+    "winrate": 0.5423
    },
    "Death Knight": {
     "share": 0.5137,
-    "winrate": 0.4901
+    "winrate": 0.4902
    }
   }
  }

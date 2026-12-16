@@ -1,8 +1,8 @@
 {
  "overview": {
-  "matches": 6088845,
-  "players": 59766,
-  "first": "2022-05-24 11:13:20.194000+00:00",
+  "matches": 8685660,
+  "players": 76315,
+  "first": "2020-05-02 15:36:22.255000+00:00",
   "last": "2026-12-15 16:53:23.319000+00:00"
  },
  "popularity_last_month": {
@@ -13,46 +13,46 @@
   "Random": 0.0857
  },
  "popularity_all_time": {
-  "Human": 0.2446,
-  "Orc": 0.2449,
-  "NightElf": 0.2247,
-  "Undead": 0.1798,
-  "Random": 0.106
+  "Human": 0.2438,
+  "Orc": 0.2444,
+  "NightElf": 0.2308,
+  "Undead": 0.184,
+  "Random": 0.097
  },
  "winrate_all_time": {
-  "Orc": {
-   "adj": 0.5013,
-   "raw": 0.5009,
-   "n": 2404946
-  },
   "NightElf": {
    "adj": 0.4994,
-   "raw": 0.5001,
-   "n": 2298030
-  },
-  "Undead": {
-   "adj": 0.4985,
-   "raw": 0.4991,
-   "n": 1979676
+   "raw": 0.4997,
+   "n": 3321933
   },
   "Human": {
-   "adj": 0.5005,
-   "raw": 0.4997,
-   "n": 2426348
+   "adj": 0.4995,
+   "raw": 0.4983,
+   "n": 3442049
+  },
+  "Undead": {
+   "adj": 0.5011,
+   "raw": 0.5027,
+   "n": 2858506
+  },
+  "Orc": {
+   "adj": 0.5002,
+   "raw": 0.4998,
+   "n": 3418402
   }
  },
  "winrate_last_month": {
-  "Undead": 0.5039,
-  "Human": 0.5038,
-  "NightElf": 0.5024,
-  "Orc": 0.4913
+  "Human": 0.5039,
+  "Undead": 0.5041,
+  "Orc": 0.4914,
+  "NightElf": 0.502
  },
  "matchup_phases": {
   "Human vs Orc": [
    {
-    "from": "2022-05",
+    "from": "2020-05",
     "to": "2022-12",
-    "winrate": 0.4922
+    "winrate": 0.4936
    },
    {
     "from": "2023-01",
@@ -67,14 +67,19 @@
   ],
   "Human vs Night Elf": [
    {
-    "from": "2022-05",
+    "from": "2020-05",
+    "to": "2021-03",
+    "winrate": 0.5192
+   },
+   {
+    "from": "2021-04",
     "to": "2022-11",
-    "winrate": 0.5042
+    "winrate": 0.507
    },
    {
     "from": "2022-12",
     "to": "2025-05",
-    "winrate": 0.4878
+    "winrate": 0.4879
    },
    {
     "from": "2025-06",
@@ -84,92 +89,131 @@
   ],
   "Human vs Undead": [
    {
-    "from": "2022-05",
+    "from": "2020-05",
+    "to": "2021-04",
+    "winrate": 0.4722
+   },
+   {
+    "from": "2021-05",
     "to": "2022-12",
-    "winrate": 0.4881
+    "winrate": 0.4886
    },
    {
     "from": "2023-01",
     "to": "2025-03",
-    "winrate": 0.5084
+    "winrate": 0.5085
    },
    {
     "from": "2025-04",
     "to": "2026-12",
-    "winrate": 0.4859
+    "winrate": 0.4858
    }
   ],
   "Orc vs Night Elf": [
    {
-    "from": "2022-05",
+    "from": "2020-05",
     "to": "2023-01",
-    "winrate": 0.4844
+    "winrate": 0.4841
    },
    {
     "from": "2023-02",
     "to": "2026-12",
-    "winrate": 0.5065
+    "winrate": 0.5066
    }
   ],
   "Orc vs Undead": [
    {
-    "from": "2022-05",
+    "from": "2020-05",
+    "to": "2021-04",
+    "winrate": 0.4946
+   },
+   {
+    "from": "2021-05",
+    "to": "2022-06",
+    "winrate": 0.5114
+   },
+   {
+    "from": "2022-07",
     "to": "2023-04",
-    "winrate": 0.5238
+    "winrate": 0.5252
    },
    {
     "from": "2023-05",
     "to": "2026-12",
-    "winrate": 0.5104
+    "winrate": 0.5105
    }
   ],
   "Night Elf vs Undead": [
    {
-    "from": "2022-05",
-    "to": "2024-05",
-    "winrate": 0.4794
+    "from": "2020-05",
+    "to": "2021-02",
+    "winrate": 0.5046
    },
    {
-    "from": "2024-06",
+    "from": "2021-03",
     "to": "2025-02",
-    "winrate": 0.4926
+    "winrate": 0.4843
    },
    {
     "from": "2025-03",
     "to": "2025-05",
-    "winrate": 0.5221
+    "winrate": 0.522
    },
    {
     "from": "2025-06",
     "to": "2026-12",
-    "winrate": 0.5019
+    "winrate": 0.5018
    }
   ]
  },
  "maps": {
   "Autumn Leaves v2": {
-   "Human vs Orc": 0.502,
-   "Human vs Night Elf": 0.496,
-   "Human vs Undead": 0.496,
-   "Orc vs Night Elf": 0.505,
-   "Orc vs Undead": 0.513,
-   "Night Elf vs Undead": 0.509
+   "Human vs Orc": 0.499,
+   "Human vs Night Elf": 0.498,
+   "Human vs Undead": 0.495,
+   "Orc vs Night Elf": 0.502,
+   "Orc vs Undead": 0.514,
+   "Night Elf vs Undead": 0.507
   },
   "Springtime": {
-   "Human vs Orc": 0.506,
-   "Human vs Night Elf": 0.486,
+   "Human vs Orc": 0.505,
+   "Human vs Night Elf": 0.488,
    "Human vs Undead": 0.484,
    "Orc vs Night Elf": 0.496,
    "Orc vs Undead": 0.502,
-   "Night Elf vs Undead": 0.499
+   "Night Elf vs Undead": 0.498
+  },
+  "Autumn Leaves": {
+   "Human vs Orc": 0.492,
+   "Human vs Night Elf": 0.499,
+   "Human vs Undead": 0.5,
+   "Orc vs Night Elf": 0.486,
+   "Orc vs Undead": 0.517,
+   "Night Elf vs Undead": 0.495
   },
   "Shallow Grave": {
-   "Human vs Orc": 0.518,
-   "Human vs Night Elf": 0.495,
+   "Human vs Orc": 0.514,
+   "Human vs Night Elf": 0.499,
    "Human vs Undead": 0.489,
-   "Orc vs Night Elf": 0.492,
-   "Orc vs Undead": 0.507,
-   "Night Elf vs Undead": 0.497
+   "Orc vs Night Elf": 0.491,
+   "Orc vs Undead": 0.506,
+   "Night Elf vs Undead": 0.493
+  },
+  "Shattered Exile v2": {
+   "Human vs Orc": 0.49,
+   "Human vs Night Elf": 0.516,
+   "Human vs Undead": 0.496,
+   "Orc vs Night Elf": 0.504,
+   "Orc vs Undead": 0.49,
+   "Night Elf vs Undead": 0.505
+  },
+  "Twisted Meadows": {
+   "Human vs Orc": 0.506,
+   "Human vs Night Elf": 0.491,
+   "Human vs Undead": 0.5,
+   "Orc vs Night Elf": 0.504,
+   "Orc vs Undead": 0.502,
+   "Night Elf vs Undead": 0.47
   },
   "Fading Autumn": {
    "Human vs Orc": 0.488,
@@ -177,23 +221,23 @@
    "Human vs Undead": 0.486,
    "Orc vs Night Elf": 0.508,
    "Orc vs Undead": 0.495,
-   "Night Elf vs Undead": 0.504
+   "Night Elf vs Undead": 0.505
   },
   "Tidehunters": {
-   "Human vs Orc": 0.51,
-   "Human vs Night Elf": 0.502,
-   "Human vs Undead": 0.496,
-   "Orc vs Night Elf": 0.501,
+   "Human vs Orc": 0.506,
+   "Human vs Night Elf": 0.508,
+   "Human vs Undead": 0.494,
+   "Orc vs Night Elf": 0.496,
    "Orc vs Undead": 0.505,
    "Night Elf vs Undead": 0.467
   },
-  "Autumn Leaves": {
-   "Human vs Orc": 0.498,
-   "Human vs Night Elf": 0.493,
-   "Human vs Undead": 0.509,
-   "Orc vs Night Elf": 0.492,
-   "Orc vs Undead": 0.521,
-   "Night Elf vs Undead": 0.486
+  "Terenas Stand LV": {
+   "Human vs Orc": 0.516,
+   "Human vs Night Elf": 0.511,
+   "Human vs Undead": 0.508,
+   "Orc vs Night Elf": 0.514,
+   "Orc vs Undead": 0.501,
+   "Night Elf vs Undead": 0.485
   },
   "Melting Valley v2": {
    "Human vs Orc": 0.511,
@@ -201,23 +245,23 @@
    "Human vs Undead": 0.49,
    "Orc vs Night Elf": 0.509,
    "Orc vs Undead": 0.511,
-   "Night Elf vs Undead": 0.489
+   "Night Elf vs Undead": 0.488
   },
   "Terenas Stand v2": {
-   "Human vs Orc": 0.505,
+   "Human vs Orc": 0.504,
    "Human vs Night Elf": 0.52,
    "Human vs Undead": 0.493,
-   "Orc vs Night Elf": 0.522,
-   "Orc vs Undead": 0.514,
+   "Orc vs Night Elf": 0.523,
+   "Orc vs Undead": 0.515,
    "Night Elf vs Undead": 0.497
   },
-  "Echo Isles v2": {
-   "Human vs Orc": 0.508,
-   "Human vs Night Elf": 0.5,
-   "Human vs Undead": 0.519,
-   "Orc vs Night Elf": 0.517,
-   "Orc vs Undead": 0.529,
-   "Night Elf vs Undead": 0.498
+  "Concealed Hill": {
+   "Human vs Orc": 0.514,
+   "Human vs Night Elf": 0.489,
+   "Human vs Undead": 0.505,
+   "Orc vs Night Elf": 0.483,
+   "Orc vs Undead": 0.523,
+   "Night Elf vs Undead": 0.503
   },
   "Secret Valley 2.0": {
    "Human vs Orc": 0.491,
@@ -227,13 +271,37 @@
    "Orc vs Undead": 0.548,
    "Night Elf vs Undead": 0.49
   },
+  "Echo Isles v2": {
+   "Human vs Orc": 0.508,
+   "Human vs Night Elf": 0.5,
+   "Human vs Undead": 0.518,
+   "Orc vs Night Elf": 0.517,
+   "Orc vs Undead": 0.529,
+   "Night Elf vs Undead": 0.498
+  },
   "Boulder Vale": {
-   "Human vs Orc": 0.482,
+   "Human vs Orc": 0.481,
    "Human vs Night Elf": 0.497,
    "Human vs Undead": 0.497,
    "Orc vs Night Elf": 0.51,
-   "Orc vs Undead": 0.522,
+   "Orc vs Undead": 0.523,
    "Night Elf vs Undead": 0.519
+  },
+  "Echo Isles": {
+   "Human vs Orc": 0.49,
+   "Human vs Night Elf": 0.521,
+   "Human vs Undead": 0.484,
+   "Orc vs Night Elf": 0.498,
+   "Orc vs Undead": 0.506,
+   "Night Elf vs Undead": 0.479
+  },
+  "Turtle Rock": {
+   "Human vs Orc": 0.495,
+   "Human vs Night Elf": 0.489,
+   "Human vs Undead": 0.478,
+   "Orc vs Night Elf": 0.489,
+   "Orc vs Undead": 0.528,
+   "Night Elf vs Undead": 0.501
   },
   "Turtle Rock v2": {
    "Human vs Orc": 0.512,
@@ -251,30 +319,6 @@
    "Orc vs Undead": 0.521,
    "Night Elf vs Undead": 0.515
   },
-  "Terenas Stand LV": {
-   "Human vs Orc": 0.529,
-   "Human vs Night Elf": 0.502,
-   "Human vs Undead": 0.52,
-   "Orc vs Night Elf": 0.503,
-   "Orc vs Undead": 0.526,
-   "Night Elf vs Undead": 0.497
-  },
-  "Last Refuge": {
-   "Human vs Orc": 0.511,
-   "Human vs Night Elf": 0.473,
-   "Human vs Undead": 0.475,
-   "Orc vs Night Elf": 0.497,
-   "Orc vs Undead": 0.497,
-   "Night Elf vs Undead": 0.483
-  },
-  "Echo Isles": {
-   "Human vs Orc": 0.491,
-   "Human vs Night Elf": 0.502,
-   "Human vs Undead": 0.478,
-   "Orc vs Night Elf": 0.507,
-   "Orc vs Undead": 0.513,
-   "Night Elf vs Undead": 0.467
-  },
   "Hammerfall": {
    "Human vs Orc": 0.508,
    "Human vs Night Elf": 0.496,
@@ -284,20 +328,20 @@
    "Night Elf vs Undead": 0.526
   },
   "Northern Isles": {
-   "Human vs Orc": 0.506,
-   "Human vs Night Elf": 0.511,
-   "Human vs Undead": 0.5,
-   "Orc vs Night Elf": 0.529,
-   "Orc vs Undead": 0.516,
-   "Night Elf vs Undead": 0.472
+   "Human vs Orc": 0.499,
+   "Human vs Night Elf": 0.521,
+   "Human vs Undead": 0.491,
+   "Orc vs Night Elf": 0.523,
+   "Orc vs Undead": 0.51,
+   "Night Elf vs Undead": 0.471
   },
-  "Concealed Hill": {
-   "Human vs Orc": 0.52,
-   "Human vs Night Elf": 0.477,
-   "Human vs Undead": 0.511,
-   "Orc vs Night Elf": 0.491,
-   "Orc vs Undead": 0.524,
-   "Night Elf vs Undead": 0.504
+  "Last Refuge": {
+   "Human vs Orc": 0.51,
+   "Human vs Night Elf": 0.481,
+   "Human vs Undead": 0.471,
+   "Orc vs Night Elf": 0.487,
+   "Orc vs Undead": 0.489,
+   "Night Elf vs Undead": 0.486
   },
   "Echo Isles 2.0": {
    "Human vs Orc": 0.508,
@@ -307,14 +351,6 @@
    "Orc vs Undead": 0.53,
    "Night Elf vs Undead": 0.474
   },
-  "Twisted Meadows": {
-   "Human vs Orc": 0.515,
-   "Human vs Night Elf": 0.488,
-   "Human vs Undead": 0.519,
-   "Orc vs Night Elf": 0.505,
-   "Orc vs Undead": 0.51,
-   "Night Elf vs Undead": 0.461
-  },
   "Secret Valley v2": {
    "Human vs Orc": 0.501,
    "Human vs Night Elf": 0.489,
@@ -323,37 +359,45 @@
    "Orc vs Undead": 0.54,
    "Night Elf vs Undead": 0.54
   },
-  "Turtle Rock": {
-   "Human vs Orc": 0.523,
-   "Human vs Night Elf": 0.48,
-   "Human vs Undead": 0.501,
-   "Orc vs Night Elf": 0.51,
-   "Orc vs Undead": 0.541,
-   "Night Elf vs Undead": 0.482
-  },
   "Rusty Creek": {
-   "Human vs Orc": 0.473,
+   "Human vs Orc": 0.48,
    "Human vs Night Elf": 0.482,
-   "Human vs Undead": 0.486,
-   "Orc vs Night Elf": 0.479,
-   "Orc vs Undead": 0.506,
+   "Human vs Undead": 0.482,
+   "Orc vs Night Elf": 0.486,
+   "Orc vs Undead": 0.514,
    "Night Elf vs Undead": 0.47
+  },
+  "Ruins of Azshara": {
+   "Human vs Orc": 0.504,
+   "Human vs Night Elf": 0.504,
+   "Human vs Undead": 0.467,
+   "Orc vs Night Elf": 0.485,
+   "Orc vs Undead": 0.474,
+   "Night Elf vs Undead": 0.463
+  },
+  "Terenas Stand": {
+   "Human vs Orc": 0.512,
+   "Human vs Night Elf": 0.546,
+   "Human vs Undead": 0.482,
+   "Orc vs Night Elf": 0.519,
+   "Orc vs Undead": 0.488,
+   "Night Elf vs Undead": 0.485
   },
   "Rune Maul": {
    "Human vs Orc": 0.493,
    "Human vs Night Elf": 0.508,
-   "Human vs Undead": 0.492,
+   "Human vs Undead": 0.493,
    "Orc vs Night Elf": 0.537,
    "Orc vs Undead": 0.521,
    "Night Elf vs Undead": 0.454
   },
   "Amazonia": {
-   "Human vs Orc": 0.494,
-   "Human vs Night Elf": 0.456,
-   "Human vs Undead": 0.497,
-   "Orc vs Night Elf": 0.477,
-   "Orc vs Undead": 0.532,
-   "Night Elf vs Undead": 0.536
+   "Human vs Orc": 0.493,
+   "Human vs Night Elf": 0.472,
+   "Human vs Undead": 0.495,
+   "Orc vs Night Elf": 0.468,
+   "Orc vs Undead": 0.527,
+   "Night Elf vs Undead": 0.542
   },
   "War Hail": {
    "Human vs Orc": 0.54,
@@ -382,151 +426,151 @@
  },
  "skill": {
   "Human": [
-   0.4939,
-   0.4983,
-   0.5031,
-   0.5032,
-   0.4973
+   0.4943,
+   0.4974,
+   0.5015,
+   0.5014,
+   0.4967
   ],
   "Orc": [
-   0.502,
-   0.5014,
-   0.5017,
-   0.5004,
-   0.4976
+   0.5016,
+   0.5,
+   0.5003,
+   0.5003,
+   0.4959
   ],
   "Night Elf": [
-   0.5028,
+   0.5021,
+   0.498,
+   0.4996,
    0.4995,
-   0.4983,
-   0.4989,
-   0.5025
+   0.5026
   ],
   "Undead": [
-   0.5017,
-   0.5009,
-   0.4959,
-   0.4969,
-   0.5028
+   0.5025,
+   0.5051,
+   0.4983,
+   0.4985,
+   0.5053
   ]
  },
  "length": {
   "Human vs Orc": {
-   "2-6": 0.4077,
-   "6-10": 0.4671,
-   "10-14": 0.533,
-   "14-18": 0.537,
-   "18-22": 0.5207,
-   "22-30": 0.5069,
-   "30+": 0.4977
+   "2-6": 0.4048,
+   "6-10": 0.4566,
+   "10-14": 0.5254,
+   "14-18": 0.5347,
+   "18-22": 0.5195,
+   "22-30": 0.5032,
+   "30+": 0.4935
   },
   "Human vs Night Elf": {
-   "2-6": 0.5406,
-   "6-10": 0.4738,
-   "10-14": 0.5238,
-   "14-18": 0.4904,
-   "18-22": 0.4956,
-   "22-30": 0.4499,
-   "30+": 0.4496
+   "2-6": 0.5516,
+   "6-10": 0.4858,
+   "10-14": 0.5349,
+   "14-18": 0.4951,
+   "18-22": 0.4968,
+   "22-30": 0.4489,
+   "30+": 0.4468
   },
   "Human vs Undead": {
-   "2-6": 0.4472,
-   "6-10": 0.5246,
-   "10-14": 0.5047,
-   "14-18": 0.4941,
-   "18-22": 0.4975,
-   "22-30": 0.5013,
-   "30+": 0.5051
+   "2-6": 0.4498,
+   "6-10": 0.5166,
+   "10-14": 0.4918,
+   "14-18": 0.4883,
+   "18-22": 0.4963,
+   "22-30": 0.4995,
+   "30+": 0.4974
   },
   "Orc vs Night Elf": {
-   "2-6": 0.5994,
-   "6-10": 0.5579,
-   "10-14": 0.5288,
-   "14-18": 0.4439,
-   "18-22": 0.4808,
-   "22-30": 0.4655,
-   "30+": 0.4762
+   "2-6": 0.6034,
+   "6-10": 0.5473,
+   "10-14": 0.5261,
+   "14-18": 0.4395,
+   "18-22": 0.4742,
+   "22-30": 0.4563,
+   "30+": 0.4677
   },
   "Orc vs Undead": {
-   "2-6": 0.5599,
-   "6-10": 0.5752,
-   "10-14": 0.506,
-   "14-18": 0.4877,
-   "18-22": 0.5036,
-   "22-30": 0.5129,
-   "30+": 0.5236
+   "2-6": 0.5706,
+   "6-10": 0.5806,
+   "10-14": 0.5056,
+   "14-18": 0.4803,
+   "18-22": 0.4955,
+   "22-30": 0.51,
+   "30+": 0.5195
   },
   "Night Elf vs Undead": {
-   "2-6": 0.4323,
-   "6-10": 0.5037,
-   "10-14": 0.4653,
-   "14-18": 0.4943,
-   "18-22": 0.4778,
-   "22-30": 0.5293,
-   "30+": 0.5485
+   "2-6": 0.4342,
+   "6-10": 0.5052,
+   "10-14": 0.4641,
+   "14-18": 0.4919,
+   "18-22": 0.4795,
+   "22-30": 0.5325,
+   "30+": 0.5521
   }
  },
  "random": {
-  "random_adj": 0.5044784385595228,
-  "chosen_adj": 0.4994684541291422,
-  "random_share": 0.1060973099306458
+  "random_adj": 0.5046720766826087,
+  "chosen_adj": 0.4994983043689817,
+  "random_share": 0.09696902001213054
  },
  "regions": {
   "All players": {
-   "Human": 0.245,
-   "Orc": 0.245,
-   "NightElf": 0.225,
-   "Undead": 0.18,
-   "Random": 0.106
+   "Human": 0.244,
+   "Orc": 0.244,
+   "NightElf": 0.231,
+   "Undead": 0.184,
+   "Random": 0.097
   },
   "Other": {
-   "Human": 0.197,
-   "Orc": 0.271,
-   "NightElf": 0.237,
-   "Undead": 0.213,
-   "Random": 0.082
+   "Human": 0.207,
+   "Orc": 0.261,
+   "NightElf": 0.228,
+   "Undead": 0.225,
+   "Random": 0.079
   },
   "Latin America": {
-   "Human": 0.282,
-   "Orc": 0.256,
-   "NightElf": 0.225,
+   "Human": 0.292,
+   "Orc": 0.243,
+   "NightElf": 0.234,
    "Undead": 0.17,
-   "Random": 0.067
+   "Random": 0.061
   },
   "North America": {
-   "Human": 0.213,
-   "Orc": 0.243,
-   "NightElf": 0.278,
-   "Undead": 0.158,
-   "Random": 0.109
+   "Human": 0.209,
+   "Orc": 0.231,
+   "NightElf": 0.306,
+   "Undead": 0.151,
+   "Random": 0.103
   },
   "Korea": {
-   "Human": 0.331,
-   "Orc": 0.255,
-   "NightElf": 0.168,
+   "Human": 0.326,
+   "Orc": 0.249,
+   "NightElf": 0.179,
    "Undead": 0.149,
    "Random": 0.098
   },
   "China": {
-   "Human": 0.269,
-   "Orc": 0.221,
-   "NightElf": 0.218,
-   "Undead": 0.175,
-   "Random": 0.116
+   "Human": 0.267,
+   "Orc": 0.222,
+   "NightElf": 0.216,
+   "Undead": 0.176,
+   "Random": 0.118
   },
   "Russia / CIS": {
    "Human": 0.218,
-   "Orc": 0.25,
-   "NightElf": 0.244,
-   "Undead": 0.188,
-   "Random": 0.099
+   "Orc": 0.251,
+   "NightElf": 0.25,
+   "Undead": 0.192,
+   "Random": 0.09
   },
   "Europe": {
-   "Human": 0.24,
-   "Orc": 0.279,
-   "NightElf": 0.21,
-   "Undead": 0.168,
-   "Random": 0.104
+   "Human": 0.247,
+   "Orc": 0.277,
+   "NightElf": 0.213,
+   "Undead": 0.167,
+   "Random": 0.096
   }
  }
 }

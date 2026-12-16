@@ -1,60 +1,60 @@
 {
  "steps": {
   "Ratings only": {
-   "accuracy": 0.5596825013610955,
-   "log_loss": 0.6762195108495243,
-   "rounds": 22
+   "accuracy": 0.572110236873191,
+   "log_loss": 0.6745504921270791,
+   "rounds": 119
   },
   "+ races & map": {
-   "accuracy": 0.5770248708909489,
-   "log_loss": 0.6718877713164633,
-   "rounds": 137
+   "accuracy": 0.5737128784686483,
+   "log_loss": 0.6730868036935246,
+   "rounds": 131
   },
   "+ regions & ping": {
-   "accuracy": 0.576679156720199,
-   "log_loss": 0.6734744704134668,
-   "rounds": 235
+   "accuracy": 0.5747738225995491,
+   "log_loss": 0.6727549919142414,
+   "rounds": 297
   },
   "+ player history": {
-   "accuracy": 0.5954906061822891,
-   "log_loss": 0.6547387480169992,
-   "rounds": 416
+   "accuracy": 0.5956006797410904,
+   "log_loss": 0.654959260894963,
+   "rounds": 531
   }
  },
  "mmr_rule": {
-  "accuracy": 0.5628530534116076,
+  "accuracy": 0.5640469463460462,
   "coin_flip": 0.5
  },
  "importance": {
-  "mmr_diff": 0.2545,
-  "elo_diff": 0.2104,
-  "opp_form20": 0.0904,
-  "form20": 0.0869,
-  "opp_race_games_before": 0.0448,
-  "race_games_before": 0.0445,
-  "map_name": 0.0382,
-  "elo": 0.0289,
-  "opp_elo": 0.0277,
-  "opp_mmr": 0.0186,
-  "mmr": 0.0184,
-  "games_before": 0.0172,
-  "opp_games_before": 0.0171,
-  "streak": 0.0116,
-  "opp_streak": 0.0108,
-  "opp_region": 0.0084,
-  "region": 0.0078,
-  "opp_days_since_last": 0.0077,
-  "days_since_last": 0.0073,
-  "opp_race": 0.0071,
-  "race": 0.0068,
-  "ping_diff": 0.0068,
+  "mmr_diff": 0.3364,
+  "elo_diff": 0.2235,
+  "opp_form20": 0.0597,
+  "form20": 0.0584,
+  "race_games_before": 0.0368,
+  "opp_race_games_before": 0.0356,
+  "map_name": 0.0285,
+  "elo": 0.0282,
+  "opp_elo": 0.0267,
+  "opp_games_before": 0.0238,
+  "games_before": 0.0225,
+  "opp_mmr": 0.0166,
+  "mmr": 0.0164,
+  "streak": 0.0089,
+  "opp_streak": 0.0085,
+  "ping_diff": 0.0066,
+  "race": 0.0066,
+  "ping": 0.0065,
+  "days_since_last": 0.0064,
+  "opp_days_since_last": 0.0063,
   "opp_ping": 0.0062,
-  "ping": 0.0058,
-  "opp_random": 0.0042,
-  "hour": 0.004,
-  "picked_random": 0.0038,
-  "session_game": 0.002,
-  "opp_session_game": 0.002
+  "opp_region": 0.006,
+  "opp_race": 0.0059,
+  "region": 0.0058,
+  "opp_random": 0.0037,
+  "hour": 0.0032,
+  "picked_random": 0.0031,
+  "session_game": 0.0016,
+  "opp_session_game": 0.0015
  },
- "test_matches": 1217769
+ "test_matches": 1737132
 }

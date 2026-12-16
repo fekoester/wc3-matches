@@ -190,7 +190,7 @@ def matchups_over_time(c):
 
 
 def maps(c):
-    top = c.sql(f"""select map_name, count(*) / 2 n from duel where {HAS_MMR} group by 1 having n >= 15000
+    top = c.sql(f"""select map_name, count(*) / 2 n from duel where {HAS_MMR} and map_name is not null group by 1 having n >= 15000
                     order by n desc""").df()
     rows = []
     for a, b in MATCHUPS:

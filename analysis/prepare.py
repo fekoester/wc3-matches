@@ -4,6 +4,7 @@
 Run build.py first. Then: .venv/bin/python analysis/prepare.py
 """
 import os
+import re
 import sys
 import time
 
@@ -15,6 +16,23 @@ from scipy.optimize import minimize_scalar
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import mem_limit_gb, DATA, DB, MIN_DURATION, REGION, save_result  # noqa: E402
 
+# Seasons 0-11 (2020 to mid-2022) have no map name, only the map file code ("lastrefuge", "AutumnLeavesv2-0",
+# "_1v1_echoisles_anon"). Translate the codes into the names the newer seasons use.
+OLD_MAPS = {"lastrefuge": "Last Refuge", "concealedhill": "Concealed Hill", "northernisles": "Northern Isles",
+            "echoisles": "Echo Isles", "amazonia": "Amazonia", "tidehunters": "Tidehunters",
+            "terenasstand": "Terenas Stand", "turtlerock": "Turtle Rock", "twistedmeadows": "Twisted Meadows",
+            "autumnleaves": "Autumn Leaves", "shallowgrave": "Shallow Grave", "ruinsofazshara": "Ruins of Azshara",
+            "shatteredexile": "Shattered Exile", "springtime": "Springtime", "rustycreek": "Rusty Creek"}
+
+
+def old_map_name(code):
+    s = re.sub(r"[._]anon$", "", re.sub(r"^_1v1_", "", code.lower()))
+    v2 = re.search(r"v2([-_]|$)", s) is not None
+    s = re.sub(r"\d+$", "", re.sub(r"v\d+([-_]\d+)?$", "", s))
+    lv = s.endswith("lv") and s[:-2] in OLD_MAPS
+    s = s[:-2] if lv else s
+    return OLD_MAPS.get(s, code) + (" LV" if lv else "") + (" v2" if v2 else "")
+
 
 def main():
     t0 = time.time()
@@ -25,7 +43,11 @@ def main():
     c.sql("SET threads TO 10")
     c.sql("SET TimeZone = 'UTC'")
     c.sql(f"SET memory_limit = '{mem_limit_gb()}GB'")
-    c.sql(f"create view m as select * from read_parquet('{DATA}/tables/matches/gm1_*.parquet')")
+    codes = [r[0] for r in c.sql(f"select distinct map from read_parquet('{DATA}/tables/matches/gm1_*.parquet') "
+                                  "where map_name is null and map is not null").fetchall()]
+    c.register("map_fix", pd.DataFrame({"code": codes, "name": [old_map_name(x) for x in codes]}, dtype=str))
+    c.sql(f"""create view m as select r.* replace (coalesce(r.map_name, f.name) as map_name)
+              from read_parquet('{DATA}/tables/matches/gm1_*.parquet') r left join map_fix f on f.code = r.map""")
     c.sql(f"create view p as select * from read_parquet('{DATA}/tables/players/gm1_*.parquet')")
     reg = pd.DataFrame({"cc": list(REGION), "region": list(REGION.values())})
     c.register("reg_df", reg)
@@ -64,6 +86,8 @@ def main():
         join players pa on pa.player = a.battle_tag
         join players pb on pb.player = b.battle_tag
         where m.n_players = 2 and m.n_teams = 2 and m.duration_s >= {MIN_DURATION}
+          -- season 0 has ~115k broken records (same player on both sides, nobody won): keep real games only
+          and a.battle_tag <> b.battle_tag and a.won <> b.won
           and a.played in ('Human','Orc','NightElf','Undead') and b.played in ('Human','Orc','NightElf','Undead')
         order by mids.mid
     """)
