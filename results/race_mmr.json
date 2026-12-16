@@ -1,0 +1,64 @@
+{
+ "min_games": 20,
+ "cross_section_vs_average": {
+  "Human": 1.2,
+  "NightElf": 36.8,
+  "Orc": -26.4,
+  "Undead": -11.6
+ },
+ "share_all": {
+  "Orc": 0.273,
+  "Human": 0.27,
+  "NightElf": 0.241,
+  "Undead": 0.216
+ },
+ "share_top2pct": {
+  "NightElf": 0.326,
+  "Human": 0.23,
+  "Orc": 0.227,
+  "Undead": 0.218
+ },
+ "same_player_all": {
+  "player_seasons": 11448,
+  "main_race_bonus": 69.6,
+  "race_mmr": {
+   "Human": -4.9,
+   "Orc": 11.6,
+   "NightElf": -4.5,
+   "Undead": -2.2
+  }
+ },
+ "same_player_by_period": {
+  "seasons 0-10": {
+   "player_seasons": 3325,
+   "main_race_bonus": 55.9,
+   "race_mmr": {
+    "Human": -9.4,
+    "Orc": 5.3,
+    "NightElf": -7.9,
+    "Undead": 12.0
+   }
+  },
+  "seasons 11-20": {
+   "player_seasons": 4815,
+   "main_race_bonus": 68.8,
+   "race_mmr": {
+    "Human": -3.1,
+    "Orc": 9.2,
+    "NightElf": -7.2,
+    "Undead": 1.0
+   }
+  },
+  "seasons 21-25": {
+   "player_seasons": 3308,
+   "main_race_bonus": 83.4,
+   "race_mmr": {
+    "Human": -3.0,
+    "Orc": 20.9,
+    "NightElf": 2.8,
+    "Undead": -20.8
+   }
+  }
+ },
+ "win_chance_for_20_mmr": 0.531
+}

@@ -13,6 +13,15 @@ Numbers are rounded. "Clearly" means bigger than the statistical noise; small di
   Human 49.95%, Orc 50.0%, Night Elf 49.9%, Undead 50.1% ([fig 02](figures/02_balance_timeline.png)).
   This is partly by design: the rating system pushes everyone towards 50%, so a race that is too strong
   gets higher ratings, and the correction shows only what the ratings have not yet caught up with.
+- **The ratings themselves: Night Elf players are rated highest, but not because of the race.** Since
+  win rates drift to 50%, another way to look at balance is the rating level per race (W3Champions keeps a
+  separate MMR per race). Averaged over players, Night Elf is 37 MMR above the average and Orc 26 below, and
+  Night Elf makes up 33% of the top 2% while it is 24% of all players. But the same players, compared on
+  their own two races in the same season (11,000 player-seasons, corrected for which is their main race),
+  show almost no Night Elf effect. That gap is who plays Night Elf, not the race. What the same-player
+  comparison does show: in seasons 21–25 the same player is rated about 21 MMR higher on Orc and 21 lower
+  on Undead than on average. 20 MMR is worth about 53% to 47%. Earlier seasons show smaller, different
+  effects (seasons 0–10: Undead +12). Off-races are rated 70–80 MMR below the main race.
 - **Matchups are within 48.9% and 51.1% all-time** ([fig 03](figures/03_who_beats_whom.png)). The most
   lopsided: Orc beats Undead 51.1%, Undead beats Night Elf 50.8%, Human beats Undead 50.6%.
 - **Matchups move in phases, not smoothly** ([fig 04](figures/04_matchups_over_time.png)). Examples:

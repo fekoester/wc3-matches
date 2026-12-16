@@ -27,7 +27,7 @@ for step in "build:build.py --modes 1" "prepare:analysis/prepare.py"; do
 done
 
 pids=()
-names=(race_balance heroes ratings behaviour patches features)
+names=(race_balance heroes ratings behaviour patches race_mmr features)
 for name in "${names[@]}"; do
   run "$name" "analysis/$name.py" &
   pids+=($!)

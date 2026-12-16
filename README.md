@@ -82,6 +82,7 @@ prediction step). The steps:
 | `analysis/ratings.py` | our Elo and Glicko (numba-compiled) and the rating-gap curve, for figure 11 |
 | `analysis/behaviour.py` | figures 10, 12, 13 |
 | `analysis/patches.py` | figures 02, 05 |
+| `analysis/race_mmr.py` | rating level per race: average MMR and the same player on different races (numbers only) |
 | `analysis/features.py` | pre-game features: Glicko per account, race and matchup; the learned rating model; map, matchup and head-to-head records |
 | `analysis/predict.py` | figure 11 (LightGBM). `--figure-only` redraws it from the saved results in seconds |
 
