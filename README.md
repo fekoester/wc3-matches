@@ -1,6 +1,6 @@
 # Warcraft III ladder statistics
 
-What do 8.7 million ranked 1v1 games (May 2020 to December 2026), plus 670,000 4v4 games, tell us about Warcraft III: Reforged: race
+What do 8.7 million ranked 1v1 games (May 2020 to December 2026), plus 670,000 4v4 and 470,000 2v2 games, tell us about Warcraft III: Reforged: race
 balance over six years,
 the effect of every patch, maps, heroes, rating systems, tilt, smurfs, ping, and whether a model can
 predict the winner.
@@ -32,6 +32,7 @@ language: [RESULTS.md](RESULTS.md).**
 | 12 | [Tilt, sessions, ping](figures/12_tilt_sessions_ping.png) | Do losing streaks, long sessions or a bad connection cost games? |
 | 13 | [Smurfs](figures/13_smurfs.png) | How many new accounts win far too often? |
 | 14 | [4v4](figures/14_4v4.png) | Which race and which first hero win most in random-team 4v4? |
+| 15 | [2v2](figures/15_2v2.png) | Which race pairs win in random-team 2v2, and against which pairs? |
 
 ## How the numbers are made
 
@@ -64,6 +65,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 python3 download.py survey            # count matches per mode and season -> data/manifest.json
 python3 download.py fetch --modes 1   # 1v1 games; resumable, skips pages already on disk
 python3 download.py fetch --modes 4   # 4v4 games (for figure 14), about 250 MB
+python3 download.py fetch --modes 2   # 2v2 games (for figure 15), about 90 MB
 ./run_all.sh                          # build the tables, run every analysis, write figures/ and results/
 ```
 
@@ -77,7 +79,7 @@ prediction step). The steps:
 
 | Step | What it does |
 |---|---|
-| `build.py` | raw pages → one parquet table per mode and season (`data/tables/`), 1v1 and 4v4 |
+| `build.py` | raw pages → one parquet table per mode and season (`data/tables/`), 1v1, 2v2 and 4v4 |
 | `analysis/prepare.py` | the 1v1 `duel` table (each game from both sides) and the fitted rating curve |
 | `analysis/race_balance.py` | figures 01, 03, 04, 06, 07, 09 |
 | `analysis/heroes.py` | figure 08 |
@@ -85,6 +87,7 @@ prediction step). The steps:
 | `analysis/behaviour.py` | figures 10, 12, 13 |
 | `analysis/patches.py` | figures 02, 05 |
 | `analysis/team_4v4.py` | figure 14 (reads the 4v4 tables, needs `download.py fetch --modes 4`) |
+| `analysis/team_2v2.py` | figure 15 (reads the 2v2 tables, needs `download.py fetch --modes 2`) |
 | `analysis/race_mmr.py` | rating level per race: average MMR and the same player on different races (numbers only) |
 | `analysis/features.py` | pre-game features: Glicko per account, race and matchup; the learned rating model; map, matchup and head-to-head records |
 | `analysis/predict.py` | figure 11 (LightGBM). `--figure-only` redraws it from the saved results in seconds |

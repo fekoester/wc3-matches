@@ -24,13 +24,15 @@ from common import (DATA, MIN_DURATION, RACE_COLOR, RACE_LABEL, RACES, ci, fifty
                     plt, save, save_result, style, titled)
 from heroes import hn  # noqa: E402
 
-P = os.path.join(DATA, "tables", "players", "gm4_*.parquet")
-M = os.path.join(DATA, "tables", "matches", "gm4_*.parquet")
 MIN_HERO_GAMES = 5000
 OUT = {}
 
 
-def load():
+def load(mode=4, out=OUT):
+    """One row per player per game with the rating-corrected result (res = won - expected).
+    Also used by team_2v2.py (mode 2)."""
+    P = os.path.join(DATA, "tables", "players", f"gm{mode}_*.parquet")
+    M = os.path.join(DATA, "tables", "matches", f"gm{mode}_*.parquet")
     c = duckdb.connect()
     c.sql("SET threads TO 4")
     c.sql("SET memory_limit = '4GB'")
@@ -51,7 +53,7 @@ def load():
     df = df[d.notna()].copy()
     d = np.where(df.team == 0, d[d.notna()], -d[d.notna()])
     df["res"] = df.won.astype(float) - 1 / (1 + np.exp(-k * d))
-    OUT.update(games=int(len(gap)), players=int(len(df)), k=round(float(k), 6),
+    out.update(games=int(len(gap)), players=int(len(df)), k=round(float(k), 6),
                median_team_gap=round(float(gap.abs().median()), 1))
     return df, gap, k
 

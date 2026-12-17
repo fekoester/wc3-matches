@@ -155,6 +155,20 @@ corrected numbers are almost the same.
   Mountain King 47.5%. The data has the hero but not its spells, so it can't tell whether Blademaster's strength
   is Mirror Image or Wind Walk.
 
+## 2v2
+
+393,000 random-team 2v2 games, seasons 1–25 ([fig 15](figures/15_2v2.png)). Random players count as the race
+they rolled; games with a Random player whose roll is not recorded are left out. Win rates are corrected for
+the gap in team-average MMR, and a pair's win rate leaves out games against the same pair.
+
+- **Human + Orc is the best pair (52.8%), Night Elf + Night Elf the worst (46.4%).** Then Orc + Night Elf
+  51.0%, Orc + Orc 50.6%, Orc + Undead 50.0%, Human + Night Elf 49.7%, Night Elf + Undead 49.7%,
+  Undead + Undead 48.7%, Human + Undead 48.6%, Human + Human 47.8%.
+- **Every pair with an Orc is at 50% or better.** Same-race pairs do badly, except Orc + Orc.
+- **The biggest single pairing:** Human + Orc beats Human + Human and Night Elf + Night Elf 56% of the time.
+- **Stable over time.** Human + Orc is first and Human + Human near the bottom in seasons 1–10, 11–20 and
+  21–25 alike. Most 2v2 games are from the early seasons; seasons 21–25 have about 18,000.
+
 ## Caveats
 
 - **Rating-corrected numbers depend on the rating system.** W3Champions keeps a separate MMR per race and

@@ -20,14 +20,14 @@ show() {  # print a step's log without the noise
   grep -v -e "^wrote" -e "Warning" -e "include_groups" "$LOGS/$1" || true
 }
 
-for step in "build:build.py --modes 1,4" "prepare:analysis/prepare.py"; do
+for step in "build:build.py --modes 1,2,4" "prepare:analysis/prepare.py"; do
   name=${step%%:*}
   if ! run "$name" ${step#*:}; then show "$name"; echo "FAILED: $name"; exit 1; fi
   show "$name"
 done
 
 pids=()
-names=(race_balance heroes ratings behaviour patches race_mmr team_4v4 features)
+names=(race_balance heroes ratings behaviour patches race_mmr team_4v4 team_2v2 features)
 for name in "${names[@]}"; do
   run "$name" "analysis/$name.py" &
   pids+=($!)
