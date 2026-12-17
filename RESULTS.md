@@ -167,7 +167,7 @@ the gap in team-average MMR, and a pair's win rate leaves out games against the 
 - **Every pair with an Orc is at 50% or better.** Same-race pairs do badly, except Orc + Orc.
 - **The biggest single pairing:** Human + Orc beats Human + Human and Night Elf + Night Elf 56% of the time.
 - **Stable over time.** Human + Orc is first and Human + Human near the bottom in seasons 1–10, 11–20 and
-  21–25 alike. Most 2v2 games are from the early seasons; seasons 21–25 have about 18,000.
+  21–25 alike. Most 2v2 games are from the early seasons; seasons 21–25 have only about 14,000.
 
 ## Caveats
 
